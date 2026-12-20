@@ -99,6 +99,7 @@ nav a[aria-current]::after{opacity:1}
 .cta{display:flex;gap:8px}
 @media(max-width:820px){nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent);padding-right:28px}nav.end{-webkit-mask:none;mask:none}nav a{padding:12px 9px}.cta .btn{padding:0 14px}}
 
+@media(max-width:560px){.bar{gap:10px}.brand{gap:8px}.brand span{font-size:23px}.brand .mark{width:36px;height:36px}.cta{gap:6px}.cta .ig{display:none}.cta .btn.solid{padding:0 14px}}
 /* logo swing */
 .beam,.pan{transform-box:view-box}
 .beam{transform-origin:512px 330px}
@@ -944,6 +945,7 @@ function doRoute(how) {
   if (cur && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = cur.offsetLeft - nv.clientWidth / 2 + cur.offsetWidth / 2;
   navEnd();
   if (typeof noteLast === 'function') noteLast();
+  [120, 520, 1100].forEach(t => setTimeout(() => window.themisSpy && themisSpy(), t));
 }
 const TITLES = { official: 'Official practice', notfound: 'Page not found', home: '', videos: 'Videos', resources: 'Study tools', rubrics: 'Rubrics', about: 'About', contact: 'Contact', q3: 'Q3 argument essay', q2: 'Q2 rhetorical analysis', quiz: 'Name that choice quiz', outline: 'Q3 outline builder', timer: 'Exam timer', glossary: 'Glossary', thesis: 'Thesis checker', prompts: 'Practice prompts', reading: 'Reading list', drill: 'Drill one part' };
 function navEnd() { const nv = document.getElementById('nav'); nv.classList.toggle('end', nv.scrollLeft + nv.clientWidth >= nv.scrollWidth - 4); }
@@ -1509,6 +1511,8 @@ $('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm(
     const on = links[cur]; if (on) { const bar = on.parentElement; if (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = on.offsetLeft - 16; }
   };
   addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+  addEventListener('resize', () => requestAnimationFrame(spy));
+  window.themisSpy = spy;
 }
 drawResume();
 drawProg();
