@@ -852,7 +852,7 @@ const calm = () => document.documentElement.dataset.motion === 'reduce' || match
 /* progress */
 function drawProg() {
   const watched = videos.filter(v => seen[v.key]).length, best = store.get('quizBest'), drills = +(store.get('drills') || 0);
-  $('#prog').innerHTML = `<p class="label">Your progress</p><p><b>${watched}</b> of ${videos.length} videos watched</p><p><b>${best === null ? 'none' : best + '/7'}</b> best quiz score</p><p><b>${drills}</b> ${drills === 1 ? 'drill' : 'drills'} done</p><button class="linkish" id="progReset" type="button">Reset my progress</button>`;
+  $('#prog').innerHTML = `<p class="label">Your progress</p><p><b>${watched}</b> of ${videos.length} videos watched</p><p>${best === null ? 'No quiz score yet' : `<b>${best}/7</b> best quiz score`}</p><p><b>${drills}</b> ${drills === 1 ? 'drill' : 'drills'} done</p><button class="linkish" id="progReset" type="button">Reset my progress</button>`;
 }
 document.addEventListener('click', e => {
   if (e.target.id !== 'progReset') return;
@@ -867,10 +867,10 @@ document.addEventListener('click', e => {
 /* drills built from the two videos */
 {
   const P3 = [
-    {claim: 'Never be limited by other people\'s limited imaginations.', side: 'agree', ev: 'Virginia Woolf, A Room of One\'s Own', model: 'Woolf shows that women were kept from writing because nobody imagined they could, not because they lacked talent. If they had listened to those limits, the work would never exist. That proves the claim: other people\'s small expectations are a ceiling only if you accept them.', counter: 'While ignoring everyone can work, it can also go badly. Kanye tuning out every critic shows where confidence turns into not listening at all. So the better version is: ignore people\'s limits, not their feedback.'},
-    {claim: 'Striving for perfection does more harm than good.', side: 'agree', ev: 'Looksmaxxing', model: 'Looksmaxxing turns normal self-improvement into a checklist nobody can finish. Every flaw becomes a problem to fix, so the person never feels done. That is the harm of chasing perfection: the goal keeps moving, and confidence goes down instead of up.', counter: 'While perfectionism hurts most people, a surgeon or a pilot needs close to zero mistakes. Where errors cost lives, high standards are the job. So perfection is harmful as a personal goal, not as a safety standard.'},
-    {claim: 'Fitting in matters more than standing out.', side: 'disagree', ev: 'Mean Girls', model: 'Cady gets into the Plastics by copying them, and she loses her friends and herself in the process. Fitting in costs her the things that made her worth knowing. That shows fitting in is not worth more than standing out, because what you trade for it is you.', counter: 'While standing out is usually worth it, a new kid in a new country may need to fit in first just to get by. Belonging can be a step toward standing out, not the opposite of it.'},
-    {claim: 'Comfort is the enemy of growth.', side: 'agree', ev: 'The Odyssey', model: 'Odysseus is offered an easy life twice, on Calypso\'s island and with the Lotus-eaters, and taking either would mean never getting home. Growth only happens when he leaves the comfortable place. That shows comfort can trap you in place.', counter: 'While too much comfort stalls you, people also need rest to grow at all. Burnout is what happens with zero comfort. So the real enemy is staying comfortable forever, not being comfortable sometimes.'}
+    {claim: 'Never be limited by other people\'s limited imaginations.', side: 'agree', thesis: 'Other people\'s low expectations only hold you back if you believe them.', ev: 'Virginia Woolf, A Room of One\'s Own', model: 'Woolf shows that women were kept from writing because nobody imagined they could, not because they lacked talent. If they had listened to those limits, the work would never exist. That proves the claim: other people\'s small expectations are a ceiling only if you accept them.', counter: 'While ignoring everyone can work, it can also go badly. Kanye tuning out every critic shows where confidence turns into not listening at all. So the better version is: ignore people\'s limits, not their feedback.'},
+    {claim: 'Striving for perfection does more harm than good.', side: 'agree', thesis: 'Striving for perfection is harmful.', ev: 'Looksmaxxing', model: 'Looksmaxxing turns normal self-improvement into a checklist nobody can finish. Every flaw becomes a problem to fix, so the person never feels done. That is the harm of chasing perfection: the goal keeps moving, and confidence goes down instead of up.', counter: 'While perfectionism hurts most people, a surgeon or a pilot needs close to zero mistakes. Where errors cost lives, high standards are the job. So perfection is harmful as a personal goal, not as a safety standard.'},
+    {claim: 'Fitting in matters more than standing out.', side: 'disagree', thesis: 'Fitting in costs more than it gives, because what you trade for it is yourself.', ev: 'Mean Girls', model: 'Cady gets into the Plastics by copying them, and she loses her friends and herself in the process. Fitting in costs her the things that made her worth knowing. That shows fitting in is not worth more than standing out, because what you trade for it is you.', counter: 'While standing out is usually worth it, a new kid in a new country may need to fit in first just to get by. Belonging can be a step toward standing out, not the opposite of it.'},
+    {claim: 'Comfort is the enemy of growth.', side: 'agree', thesis: 'People rarely grow until staying comfortable stops being an option.', ev: 'The Odyssey', model: 'Odysseus is offered an easy life twice, on Calypso\'s island and with the Lotus-eaters, and taking either would mean never getting home. Growth only happens when he leaves the comfortable place. That shows comfort can trap you in place.', counter: 'While too much comfort stalls you, people also need rest to grow at all. Burnout is what happens with zero comfort. So the real enemy is staying comfortable forever, not being comfortable sometimes.'}
   ];
   const PARTS = {
     q3: [['thesis', 'Thesis'], ['evidence', 'Evidence'], ['commentary', 'Commentary'], ['counter', 'Counterargument']],
@@ -920,7 +920,7 @@ document.addEventListener('click', e => {
   const answer = () => {
     let a = '';
     if (q === 'q3') {
-      if (part === 'thesis') a = `<p><b>Mine:</b> “${esc(item.claim.replace(/\.$/, ''))}${item.side === 'agree' ? '' : ' is wrong'}.” That's a whole thesis. Picking the side is the point, not sounding fancy.</p>`;
+      if (part === 'thesis') a = `<p><b>Mine (${item.side === 'agree' ? 'agreeing' : 'disagreeing'}):</b> “${esc(item.thesis)}” Picking a side in your own words is the point, not sounding fancy.</p>`;
       else if (part === 'evidence') a = `<p><b>One that works:</b> ${esc(item.ev)}. Pick the thing you could talk about for a whole paragraph. One good example beats three you half know.</p>`;
       else if (part === 'commentary') a = `<p><b>How I'd explain it:</b> ${esc(item.model)}</p>`;
       else a = `<p><b>How I'd do it:</b> ${esc(item.counter)}</p>`;
@@ -1190,7 +1190,7 @@ const checkThesis = () => {
     const vague = t.match(/\b(effective(ly)?|powerful|strong|impactful|engag(es|ing) the (reader|audience))\b/i);
     if (vague) add(false, `"${esc(vague[0])}" could describe any speech ever written. Say what it actually does to the audience.`);
   } else {
-    const side = !hedge && !/\?\s*$/.test(t) && /\b(should|must|is|are|isn't|aren't|does|do|harmful|valuable|wrong|right|true|false|more|less|better|worse|agree|disagree)\b/i.test(t);
+    const side = !hedge && !/\?\s*$/.test(t) && words >= 5;
     add(side, side ? 'Reads like a claim someone could argue with.' : 'Make it a claim, something someone could disagree with.');
     if (q === 'q1') add(true, 'Remember you\'ll need at least three sources to back it up.');
   }
