@@ -117,7 +117,7 @@ nav a[aria-current]::after{opacity:1}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 .mega{font:900 clamp(72px,13vw,168px)/.85 var(--serif);letter-spacing:-.04em}
-.hero h1{font-size:clamp(32px,4.6vw,52px);margin-top:18px;max-width:14ch}
+.hero h1{font-size:clamp(32px,4.6vw,52px);margin-top:18px;max-width:18ch;text-wrap:balance}
 .hero .lede{font-size:18px;margin-top:18px;max-width:44ch}
 .hero .hand{color:var(--gold-b);transform:rotate(-4deg);display:inline-block;margin-top:22px;font-size:40px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
@@ -938,7 +938,15 @@ function doRoute(how) {
   // where to land: back/forward and reload go back to where you were, a new click starts at the top (or at the tool)
   const saved = how === 'push' ? null : (history.state && typeof history.state.y === 'number' ? history.state.y : Number(sessionStorage.getItem('themis-y:' + name)));
   if (how !== 'push' && saved > 0) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, saved)));
-  else if (inTools) document.getElementById(name).scrollIntoView();
+  else if (inTools) {
+    const el = document.getElementById(name); el.scrollIntoView();
+    if (how === 'load') { // fonts and the header can shift things after first paint, so line up again unless they've started scrolling
+      let moved = false; const st = () => { moved = true; };
+      ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, st, { once: true, passive: true }));
+      const fix = () => { if (!moved) el.scrollIntoView(); };
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(fix)); setTimeout(fix, 450);
+    }
+  }
   else scrollTo(0, 0);
   if (view === 'rubrics') requestAnimationFrame(moveInd);
   const cur = document.querySelector('#nav a[aria-current]'), nv = document.getElementById('nav');
