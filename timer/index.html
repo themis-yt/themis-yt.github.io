@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AP Lang exam timer | Themis</title>
+<meta name="description" content="A free-response timer: 15-minute reading period, then 40 minutes per essay.">
+<link rel="canonical" href="https://themis-yt.github.io/timer/">
+<meta name="theme-color" content="#16233F">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Themis">
+<meta property="og:title" content="AP Lang exam timer | Themis">
+<meta property="og:description" content="A free-response timer: 15-minute reading period, then 40 minutes per essay.">
+<meta property="og:url" content="https://themis-yt.github.io/timer/">
+<meta property="og:image" content="https://themis-yt.github.io/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Libre+Franklin:wght@400..700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F3EF,#0F1729);--ink:light-dark(#16233F,#F3F3EF);--paper:light-dark(#FFFEF8,#18253F);
+--line:light-dark(#D9D6CE,#2A3A5C);--muted:light-dark(#6E685F,#B4BDCE);
+--blue:light-dark(#2B559A,#8FB0E8);--gold:light-dark(#8A6500,#E0B84D);--green:light-dark(#2E6B3C,#8CC79A);
+--purple:light-dark(#6A3E9E,#C3A3EC);--red:light-dark(#C22E3B,#F08A93);
+--band:#16233F;--bandink:#F3F3EF;--bandsoft:#CBD3E1;--gold-b:#D9B44A;--red-b:#E5484D;
+--serif:'Alegreya',Georgia,serif;--sans:'Libre Franklin',Arial,sans-serif;--hand:'Nanum Pen Script','Brush Script MT',cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--gold-b);color:#16233F}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--gold-b);color:#16233F;padding:10px 16px;border-radius:4px;font-weight:700;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
+main:focus{outline:none}
+.srch{gap:8px;padding:0 12px 0 10px!important;width:auto!important}.srch kbd{font:600 11px/1 var(--sans);border:1px solid currentColor;border-radius:3px;padding:2px 5px;opacity:.55}
+@media(max-width:980px){.srch .srch-l,.srch kbd{display:none}.srch{padding:0!important;width:44px!important}}
+#srch{border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:0;width:min(640px,calc(100vw - 24px));max-height:min(620px,calc(100vh - 80px));margin:10vh auto auto;box-shadow:0 24px 60px rgba(10,16,30,.35)}
+#srch::backdrop{background:rgba(15,23,41,.45);backdrop-filter:blur(2px)}
+#srch[open]{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.srch-box{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.srch-box input{flex:1;border:0;background:none;font:500 19px var(--sans);color:inherit;padding:8px 2px;outline:none}
+.srch-box .btn{min-height:32px;padding:0 10px;font-size:13px}
+.srch-list{list-style:none;margin:0;padding:6px;overflow:auto;max-height:calc(min(620px,100vh - 80px) - 120px)}
+.srch-list a{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:10px 12px;border-radius:6px;text-decoration:none}
+.srch-list a .k{grid-row:span 2;align-self:center;font:700 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid currentColor;border-radius:3px;padding:4px 6px;width:64px;text-align:center}
+.srch-list a b{font:700 17px/1.25 var(--serif)}.srch-list a small{color:var(--muted);font-size:13.5px}
+.srch-list a mark{background:color-mix(in srgb,var(--gold-b) 45%,transparent);color:inherit;border-radius:2px}
+.srch-list a[aria-selected=true],.srch-list a:hover{background:color-mix(in srgb,var(--gold-b) 16%,transparent)}
+.srch-list .none{padding:18px 12px;color:var(--muted)}
+.srch-tip{padding:4px 18px 14px;font-size:13.5px}.srch-tip button{font:inherit;background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:0 4px}
+.lost{text-align:left;padding-block:40px 80px}.lost .mega{font-size:clamp(90px,18vw,200px);line-height:.9;color:var(--gold);opacity:.9}
+.resume{display:grid;gap:2px;margin-top:18px;padding:10px 14px;border-left:3px solid var(--gold-b);background:color-mix(in srgb,var(--gold-b) 12%,transparent);text-decoration:none;max-width:420px;border-radius:0 4px 4px 0;transition:transform .2s}
+.resume:hover{transform:translateX(3px)}.resume .label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}.resume b{font:700 19px/1.3 var(--serif)}
+.totop{position:fixed;right:18px;bottom:18px;z-index:30;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(10,16,30,.18);transition:transform .2s,opacity .2s}
+.totop:hover{transform:translateY(-3px)}.totop[hidden]{display:none}
+.rl li{display:grid;grid-template-columns:1fr auto;gap:0 14px}.rl li>*{grid-column:1}.rl .face{grid-column:2;grid-row:1/span 4;width:58px;height:68px;border-radius:3px;overflow:hidden;background:#D9B44A;align-self:start;margin-top:4px}
+.rl li.flash{background:color-mix(in srgb,var(--gold-b) 22%,transparent);transition:background .4s}
+.rl .face img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;transition:filter .4s,mix-blend-mode .4s}.rl li:hover .face img{filter:none;mix-blend-mode:normal}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,.serif{font-family:var(--serif);font-weight:900;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.15}
+.muted{color:var(--muted)}
+.hand{font-family:var(--hand);font-size:34px;line-height:1.05}
+.label{font-size:14px;font-weight:600;color:var(--muted)}
+[hidden]{display:none!important}
+button,.btn{font:600 15px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:3px;border:2px solid currentColor;background:none;color:inherit;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.band .btn.solid{background:var(--bandink);color:var(--band);border-color:var(--bandink)}
+.btn:active,button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--gold-b);outline-offset:3px}
+svg.i{width:18px;height:18px;flex:none}
+textarea,input[type=text]{font:16px/1.5 var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:3px;padding:10px 12px;width:100%}
+textarea{min-height:76px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--blue);outline:none}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand span{font:900 28px/1 var(--serif)}
+.brand .mark{width:44px;height:44px;flex:none;overflow:visible}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{flex:none;position:relative;text-decoration:none;font-weight:600;font-size:15px;padding:12px;white-space:nowrap}
+nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:7px;background:currentColor;opacity:0;-webkit-mask:var(--wave) repeat-x left/40px 7px;mask:var(--wave) repeat-x left/40px 7px;transition:opacity .2s}
+:root{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M0 5 Q5 1 10 4 T20 4 T30 4 T40 4' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E")}
+nav a:hover::after{opacity:.45}
+nav a[aria-current]{color:var(--blue)}
+nav a[aria-current]::after{opacity:1}
+.cta{display:flex;gap:8px}
+@media(max-width:820px){nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent);padding-right:28px}nav.end{-webkit-mask:none;mask:none}nav a{padding:12px 9px}.cta .btn{padding:0 14px}}
+
+/* logo swing */
+.beam,.pan{transform-box:view-box}
+.beam{transform-origin:512px 330px}
+.pl{transform-origin:318px 330px}.pr{transform-origin:706px 330px}
+.brand.boop .beam{animation:tip 1.2s ease-in-out}
+.brand.boop .pan{animation:untip 1.2s ease-in-out}
+@keyframes tip{0%{transform:rotate(0)}20%{transform:rotate(-8deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes untip{0%{transform:rotate(0)}20%{transform:rotate(8deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+
+/* bands */
+.band{background:var(--band);color:var(--bandink)}
+.band .muted{color:var(--bandsoft)}
+.strip{height:clamp(70px,11vw,140px);background:url(/img/banner.jpg) center/cover}
+.hero{padding-block:clamp(40px,7vw,88px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:end}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.mega{font:900 clamp(72px,13vw,168px)/.85 var(--serif);letter-spacing:-.04em}
+.hero h1{font-size:clamp(32px,4.6vw,52px);margin-top:18px;max-width:14ch}
+.hero .lede{font-size:18px;margin-top:18px;max-width:44ch}
+.hero .hand{color:var(--gold-b);transform:rotate(-4deg);display:inline-block;margin-top:22px;font-size:40px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.count{margin-top:26px;font-size:15px;color:var(--bandsoft)}
+.count b{font:900 30px/1 var(--serif);color:var(--gold-b);margin-right:4px}
+.scribble{position:relative;white-space:nowrap}
+.scribble svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.32em;overflow:visible}
+.scribble path,.circled path,.grade path{fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400}
+.scribble path{stroke:var(--gold-b);stroke-width:4;animation:draw 1s .5s ease-out forwards}
+.circled{position:relative;display:inline-block;padding:0 .15em;font-weight:700;color:var(--bandink)}
+.circled svg{position:absolute;left:50%;top:50%;width:2.2em;height:2.2em;transform:translate(-50%,-50%) rotate(-8deg);overflow:visible}
+.circled path{stroke:var(--red-b);stroke-width:3;animation:draw .9s 1.3s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+section.view{display:none}section.view.on{display:block}
+.sec{padding-block:clamp(40px,6vw,72px)}
+.sec .sub{font-size:18px;color:var(--muted);margin-top:10px;max-width:58ch}
+
+/* posters */
+.poster{position:relative;display:block;border-radius:4px;overflow:hidden;background:#000;aspect-ratio:16/9;text-decoration:none}
+.poster img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play b{width:72px;height:72px;border-radius:50%;background:rgba(22,35,63,.9);display:grid;place-items:center;transition:transform .2s ease-out}
+.play b svg{width:28px;height:28px;margin-left:5px;fill:#F3F3EF}
+.poster:hover .play b{transform:scale(1.08)}
+.hero .poster{transform:rotate(1.2deg);box-shadow:-10px 10px 0 var(--gold-b)}
+.hero .newest{font-family:var(--hand);font-size:30px;color:var(--gold-b);display:block;margin-bottom:6px;transform:rotate(-2deg)}
+
+/* course path (lesson rows, not a card grid) */
+.path{margin-top:36px;border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--line);align-items:center}
+.step .num{font:900 72px/.8 var(--serif);color:var(--blue)}
+.step h3 a{text-decoration:none}.step h3 a:hover{text-decoration:underline}
+.step .meta{margin-top:8px}
+.step p.d{margin-top:10px;color:var(--muted);max-width:52ch}
+.step.later .num{color:var(--line)}
+.step.later .ph{aspect-ratio:16/9;border:2px dashed var(--line);border-radius:4px;display:grid;place-items:center;font-family:var(--hand);font-size:32px;color:var(--muted)}
+@media(max-width:760px){.step{grid-template-columns:48px minmax(0,1fr)}.step .num{font-size:48px}.step>:last-child{grid-column:2}}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+
+/* formula + rubric */
+.formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:20px;align-items:start;margin-top:36px}
+.formula .f p:first-child{font:700 clamp(32px,4vw,46px)/1.1 var(--serif)}
+.formula .arrow{padding-top:12px}
+.formula .f,.formula .arrow{opacity:0;transform:translateY(10px);transition:opacity .45s ease-out,transform .45s ease-out}
+.formula.in .f,.formula.in .arrow{opacity:1;transform:none}
+.formula.in>:nth-child(2){transition-delay:.2s}.formula.in>:nth-child(3){transition-delay:.4s}.formula.in>:nth-child(4){transition-delay:.6s}.formula.in>:nth-child(5){transition-delay:.8s}
+@media(max-width:700px){.formula{grid-template-columns:minmax(0,1fr)}.formula .arrow{padding:0;margin-left:10px}.formula .arrow svg{transform:rotate(90deg)}}
+.big-q{font:italic 700 clamp(24px,3.2vw,36px)/1.2 var(--serif);margin-top:36px}
+#rubricBand{border-top:1px solid #2A3A5C}
+.rubric{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px;position:relative}
+.rubric .n{font:900 clamp(80px,12vw,150px)/.85 var(--serif);letter-spacing:-.04em;color:var(--gold-b)}
+.rubric h3{margin-top:10px}
+.rubric p.x{color:var(--bandsoft)}
+@media(max-width:640px){.rubric{grid-template-columns:minmax(0,1fr)}}
+.grade{position:absolute;right:0;top:-120px;width:170px;transform:rotate(8deg)}
+.grade path{stroke:var(--red-b);stroke-width:4}
+.grade text{font:56px var(--hand);fill:var(--red-b);opacity:0;transition:opacity .4s .9s}
+.in .grade path{animation:draw 1s .2s ease-in-out forwards}
+.in .grade text{opacity:1}
+@media(max-width:640px){.grade{top:-100px;width:120px}}
+.c-blue{color:var(--blue)}.c-gold{color:var(--gold)}.c-green{color:var(--green)}.c-purple{color:var(--purple)}
+
+/* lesson page */
+.crumbs{font-size:14px;color:var(--muted);padding-top:22px}
+.crumbs a{text-decoration:none;font-weight:600;color:var(--blue)}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding-block:18px 64px}
+@media(max-width:980px){.lesson{grid-template-columns:minmax(0,1fr)}}
+.player{border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.player iframe{width:100%;height:100%;border:0}
+.lesson h1{font-size:clamp(28px,3.6vw,42px);margin-top:22px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px;overflow-x:auto}
+.tabs button{border:0;border-radius:0;padding:0 14px;color:var(--muted);flex:none}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+.panel{padding-top:24px}
+.chap{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 6px;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.chap:hover{background:var(--paper)}
+.chap time{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.side{align-self:start;position:sticky;top:90px;padding-top:4px}
+@media(max-width:980px){.side{position:static;border-top:2px solid var(--ink);padding-top:20px}}
+.side h3{font-size:22px}
+.course{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column}
+.course li a,.course .later{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;text-decoration:none;border-bottom:1px dotted var(--line)}
+.course li a[aria-current] span:last-child{font-weight:700}
+.course .later{opacity:.6}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font:900 16px/1 var(--serif)}
+.course a[aria-current] .dot{border-color:var(--ink)}
+.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.course small{display:block;color:var(--muted);font-size:13px}
+.progress{height:6px;background:var(--line);margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);transition:transform .3s ease-out;transform-origin:left}
+.watch{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;cursor:pointer;min-height:44px}
+.watch input{width:22px;height:22px;accent-color:var(--green)}
+.confetti{position:fixed;width:9px;height:9px;border-radius:1px;pointer-events:none;z-index:9;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* guide blocks */
+.guide{display:flex;flex-direction:column;gap:44px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:28px;align-items:start}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}}
+.g h3{margin-bottom:10px}
+.g p+p,.g p+ul,.g ul+p,.g p+ol,.g ol+p{margin-top:10px}
+.g ul,.g ol{margin:10px 0 0;padding-left:22px}
+.g li+li{margin-top:6px}
+.notes{padding:12px 14px 16px 36px;background:var(--paper) repeating-linear-gradient(transparent 0 33px,light-dark(#C9D6EC,#2A3A5C) 33px 34px);background-position:0 10px;box-shadow:inset 26px 0 0 -24px light-dark(#E7A9AE,#7A3A44),0 1px 0 var(--line);transform:rotate(.6deg)}
+.notes .label{margin-bottom:2px}
+.notes .hand{display:block;line-height:34px}
+.hand.write{clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.1s steps(18,end)}
+.hand.write.in{clip-path:inset(-20% 0 -20% 0)}
+.quote{font:italic 400 21px/1.45 var(--serif);margin-top:12px;text-indent:-.45em}
+.quote::before{content:"\201C"}.quote::after{content:"\201D"}
+.src{font-size:14px;color:var(--muted);margin-top:6px}
+.choice{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.choice .num{font:900 40px/1 var(--serif)}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:14px}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+details[open]{padding-bottom:16px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;margin-top:12px;counter-reset:q}
+.qs p{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
+.qs p::before{counter-increment:q;content:counter(q);font:900 28px/1 var(--serif);color:var(--blue)}
+@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}}
+
+/* resources: table of contents + tools */
+.toc{margin-top:28px;border-top:2px solid var(--ink)}
+.toc a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.toc a:hover .serif{text-decoration:underline}
+.toc .serif{font-size:clamp(24px,3vw,32px)}
+.toc span.go{font-weight:700;color:var(--blue);white-space:nowrap}
+.tool{margin-top:28px}
+.timer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.timer{grid-template-columns:minmax(0,1fr)}}
+.clock{font:900 clamp(72px,12vw,140px)/.9 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.phase{font-family:var(--hand);font-size:36px;color:var(--gold-b);margin-top:8px}
+.segs{display:grid;grid-template-columns:1fr 2.67fr 2.67fr 2.67fr;gap:4px;margin-top:20px}
+.segs div{height:10px;background:#2A3A5C;position:relative;overflow:hidden}
+.segs i{position:absolute;inset:0;background:var(--gold-b);transform-origin:left;transform:scaleX(0)}
+.segs+.meta{margin-top:8px;color:var(--bandsoft);display:grid;grid-template-columns:1fr 2.67fr 2.67fr 2.67fr;gap:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.quiz .q{font:italic 400 clamp(20px,2.4vw,26px)/1.4 var(--serif);margin-top:14px;min-height:3.2em}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.opts button{font-weight:600}
+.opts button.right{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.fb{margin-top:16px;min-height:3em;max-width:64ch}
+.ob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;margin-top:22px}
+.ob label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.ob .full{grid-column:1/-1}
+.side-pick{display:flex;gap:18px;flex-wrap:wrap}
+.side-pick label{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600;margin:0}
+.side-pick input{width:20px;height:20px;accent-color:var(--blue)}
+@media(max-width:700px){.ob{grid-template-columns:minmax(0,1fr)}}
+pre.out{white-space:pre-wrap;font:16px/1.6 var(--sans);background:var(--paper);border:1.5px dashed var(--line);padding:16px;margin-top:16px}
+
+/* about, contact */
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.prose p{font-size:18px;max-width:62ch}
+.prose p+p{margin-top:14px}
+.reach{margin-top:28px;border-top:2px solid var(--ink)}
+.reach div{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:20px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center}
+.reach .serif{font-size:30px}
+@media(max-width:700px){.reach div{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:40px;border-top:6px solid var(--gold-b)}
+.foot{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.foot .mark{width:56px;height:56px}
+.foot .end{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+
+
+
+/* round six: settings, chooser, drills */
+.btn.icon{padding:0;width:44px;justify-content:center}
+.pop{margin:0;inset:auto;top:76px;right:max(16px,calc((100vw - 1240px)/2 + 24px));width:min(340px,calc(100vw - 32px));padding:20px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 14px 40px rgba(10,16,30,.25);position:fixed}
+.pop::backdrop{background:transparent}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;padding:0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--gold-b);outline-offset:2px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.9fr);gap:clamp(18px,3vw,40px);margin-top:30px;border-top:2px solid var(--ink);padding-top:22px}
+@media(max-width:900px){.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths a{display:block;font:700 21px/1.25 var(--serif);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.paths a:hover{color:var(--blue)}
+.paths a::after{content:" \2192";color:var(--blue);opacity:0;transition:opacity .2s}
+.paths a:hover::after{opacity:1}
+.prog{background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:16px;align-self:start}
+.prog p+p{margin-top:6px}
+.prog b{font:900 24px/1 var(--serif);color:var(--blue);margin-right:4px}
+.linkish{border:0;padding:0;min-height:36px;font-size:14px;color:var(--muted);text-decoration:underline;background:none}
+.dpick{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:20px}
+.dcard{margin-top:24px;padding:clamp(18px,3vw,30px);background:var(--paper);border:1.5px solid var(--line);border-radius:6px}
+.dcard textarea{margin-top:6px}
+.dl{display:block;font-weight:600;font-size:15px;margin-top:16px}
+.hint{margin-top:12px;padding:10px 14px;border-left:3px solid var(--gold-b);background:color-mix(in srgb,var(--gold-b) 10%,transparent);font-size:15.5px}
+.hint .qs{margin-top:8px}
+.dans{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);animation:fadein .35s ease-out both}
+.dans p+p{margin-top:8px}
+.dclock{font:900 28px/1 var(--serif);font-variant-numeric:tabular-nums;align-self:center;margin-left:auto}
+.dclock.over{color:var(--red)}
+:root[data-text=lg] body{zoom:1.12}:root[data-text=xl] body{zoom:1.25}
+:root[data-motion=reduce] *{animation:none!important;transition:none!important}
+:root[data-motion=reduce] .scribble path,:root[data-motion=reduce] .circled path,:root[data-motion=reduce] .grade path{stroke-dashoffset:0}
+:root[data-motion=reduce] .hand.write{clip-path:none}
+:root[data-motion=reduce] .formula .f,:root[data-motion=reduce] .formula .arrow{opacity:1;transform:none}
+:root[data-motion=reduce] .grade text{opacity:1}
+/* round five: rubrics, tools, more motion */
+.sec[id]{scroll-margin-top:calc(var(--hdr,84px) + 14px)}
+.qtabs{position:relative;display:flex;gap:4px;margin-top:28px;border-bottom:1px solid var(--line);overflow-x:auto}
+.qtabs button{border:0;border-radius:0;color:var(--muted);flex:none;padding:0 16px}
+.qtabs button[aria-selected=true]{color:var(--ink)}
+.qtabs .ind{position:absolute;left:0;bottom:0;height:3px;width:10px;background:var(--gold-b);transform-origin:left;transition:transform .35s ease-out,width .35s ease-out}
+.rp{padding-top:28px}
+.rrow{display:grid;grid-template-columns:160px minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.rrow{grid-template-columns:minmax(0,1fr)}}
+.rrow .tag{font:900 clamp(56px,8vw,88px)/.85 var(--serif)}
+.rrow h3{margin-bottom:8px}
+.lv{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px dotted var(--line)}
+.lv b{font:900 28px/1 var(--serif);color:var(--blue)}
+.rrow ul{margin:8px 0 0;padding-left:20px}.rrow li+li{margin-top:6px}
+.nope{color:var(--muted);font-size:15px;margin-top:10px}
+.scorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:32px 0}
+@media(max-width:800px){.scorer{grid-template-columns:minmax(0,1fr)}}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pick span{display:inline-flex;min-width:44px;min-height:44px;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:3px;font:700 18px var(--serif);transition:background .2s,border-color .2s,color .2s}
+.pick input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pick input:focus-visible+span{outline:3px solid var(--gold-b);outline-offset:2px}
+.total{font:900 clamp(80px,12vw,140px)/.85 var(--serif)}
+.total small{font-size:.35em;color:var(--muted)}
+.meter{height:12px;background:var(--line);margin-top:16px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold-b);transform-origin:left;transform:scaleX(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cl{list-style:none;padding:0;margin:12px 0 0}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer;min-height:44px}
+.cl input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--green)}
+.cl input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--green)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:22px}
+.gl div{padding:14px 0;border-top:1px solid var(--line);animation:fadein .35s ease-out both}
+.gl .t{font:700 22px/1.2 var(--serif)}
+.gl .u{font-size:13px;font-weight:600;color:var(--blue)}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}}
+.checks{list-style:none;padding:0;margin:0;align-self:center}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);animation:fadein .3s ease-out both}
+.checks li b{font:900 20px/1.2 var(--serif)}
+.checks .ok b{color:var(--green)}.checks .warn b{color:var(--red)}
+.prompt{font:italic 700 clamp(26px,3.6vw,40px)/1.2 var(--serif);margin-top:22px;max-width:30ch;min-height:2.4em;transition:opacity .25s,transform .25s}
+.prompt.swap{opacity:0;transform:translateY(8px)}
+.step .poster{transition:transform .25s ease-out;transform:perspective(800px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg))}
+::view-transition-old(root){animation:vt-out .22s ease-in both}
+::view-transition-new(root){animation:vt-in .32s ease-out both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+/* round four: author shelf + scroll motion */
+.books{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:36px;align-items:start}
+.book{margin:0}
+.b2{margin-top:56px}.b3{margin-top:18px}.b4{margin-top:84px}
+@media(max-width:900px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}.b2,.b4{margin-top:48px}.b3{margin-top:0}}
+.duo{position:relative;aspect-ratio:4/5;overflow:hidden;background:#D9B44A;border-radius:3px}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;transition:filter .5s ease-out,transform .6s ease-out}
+.duo::after{content:"";position:absolute;inset:0;background:#16233F;mix-blend-mode:lighten;transition:opacity .5s ease-out;pointer-events:none}
+.book:focus-visible{outline:3px solid var(--gold-b);outline-offset:4px}.book:focus:not(:focus-visible){outline:none}.book:hover .duo img,.book:focus-within .duo img{filter:none;mix-blend-mode:normal;transform:scale(1.03)}
+.book:hover .duo::after,.book:focus-within .duo::after{opacity:0}
+.book figcaption{margin-top:14px}
+.book h3{font-size:24px;margin-top:2px}
+.book figcaption p:last-child{margin-top:8px;color:var(--muted);font-size:15.5px}
+.b1 h3{font-size:30px}
+.books.row2{grid-template-columns:1fr 1fr 1fr 1.25fr;margin-top:56px}
+.b5{margin-top:40px}.b6{margin-top:0}.b7{margin-top:64px}.b8{margin-top:12px}.b8 h3{font-size:30px}
+@media(max-width:900px){.books.row2{grid-template-columns:repeat(2,minmax(0,1fr))}.b5,.b7{margin-top:0}.b6,.b8{margin-top:48px}}
+.more-books{margin-top:28px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;color:var(--ink);background:none;transition:background .2s,color .2s,border-color .2s}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rl{list-style:none;padding:0;margin:20px 0 0;columns:2 340px;column-gap:48px}
+.rl li{break-inside:avoid;padding:14px 0;border-top:1px solid var(--line);animation:fadein .35s ease-out both}
+.rl .t{font:700 21px/1.2 var(--serif)}
+.rl .a{font-size:14px;color:var(--muted)}
+.rl .tags{font-size:12.5px;font-weight:600;color:var(--blue);margin-top:4px}
+.credits{margin-top:32px;font-size:13px;color:var(--muted);max-width:90ch}
+.credits a{color:inherit}
+.readbar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--gold-b);transform-origin:left;transform:scaleX(0);z-index:10;pointer-events:none}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .readbar{animation:grow 1ms linear both;animation-timeline:scroll(root block)}
+    @keyframes grow{to{transform:scaleX(1)}}
+    .strip{animation:drift 1ms linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    @keyframes drift{from{background-position:50% 50%}to{background-position:50% 100%}}
+    .step,.book,.choice,.toc a,.reach div{animation:rise 1ms ease-out both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes rise{from{opacity:0;transform:translateY(28px)}}
+    .duo img{animation:ink 1ms ease-out both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    @keyframes ink{from{clip-path:circle(8% at 50% 40%)}to{clip-path:circle(120% at 50% 40%)}}
+    .rubric .n{animation:pop 1ms ease-out both;animation-timeline:view();animation-range:entry 20% entry 90%}
+    @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.9)}}
+  }
+}
+@supports not (animation-timeline: view()){.readbar{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.scribble path,.circled path,.grade path{stroke-dashoffset:0}.hand.write{clip-path:none}.formula .f,.formula .arrow{opacity:1;transform:none}.grade text{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 1024 1024"><circle cx="512" cy="512" r="512" fill="#16233F"/><circle cx="512" cy="512" r="470" fill="none" stroke="#D9B44A" stroke-width="16"/><g fill="#D9B44A"><path d="M498 262h28v378h-28z"/><circle cx="512" cy="244" r="30"/><path d="M306 652Q410 626 506 662V722Q410 690 306 714Z"/><path d="M718 652Q614 626 518 662V722Q614 690 718 714Z"/></g><g class="beam"><path d="M318 330H706" stroke="#D9B44A" stroke-width="22" stroke-linecap="round"/><g class="pan pl"><path d="M262 456L318 330L374 456" fill="none" stroke="#D9B44A" stroke-width="14" stroke-linejoin="round"/><path d="M244 456H392A74 58 0 0 1 244 456Z" fill="#D9B44A"/></g><g class="pan pr"><path d="M650 456L706 330L762 456" fill="none" stroke="#D9B44A" stroke-width="14" stroke-linejoin="round"/><path d="M632 456H780A74 58 0 0 1 632 456Z" fill="#D9B44A"/></g></g></symbol></svg>
+<div class="readbar" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home"><svg class="mark" role="img" aria-label="Themis logo, gold scales over an open book" viewBox="0 0 1024 1024"><circle cx="512" cy="512" r="512" fill="#16233F"/><circle cx="512" cy="512" r="470" fill="none" stroke="#D9B44A" stroke-width="16"/><g fill="#D9B44A"><path d="M498 262h28v378h-28z"/><circle cx="512" cy="244" r="30"/><path d="M306 652Q410 626 506 662V722Q410 690 306 714Z"/><path d="M718 652Q614 626 518 662V722Q614 690 718 714Z"/></g><g class="beam"><path d="M318 330H706" stroke="#D9B44A" stroke-width="22" stroke-linecap="round"/><g class="pan pl"><path d="M262 456L318 330L374 456" fill="none" stroke="#D9B44A" stroke-width="14" stroke-linejoin="round"/><path d="M244 456H392A74 58 0 0 1 244 456Z" fill="#D9B44A"/></g><g class="pan pr"><path d="M650 456L706 330L762 456" fill="none" stroke="#D9B44A" stroke-width="14" stroke-linejoin="round"/><path d="M632 456H780A74 58 0 0 1 632 456Z" fill="#D9B44A"/></g></g></svg><span>Themis</span></a>
+    <nav id="nav">
+      <a href="#home">Home</a><a href="#videos">Videos</a><a href="#resources">Study tools</a><a href="#rubrics">Rubrics</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="cta">
+      <button class="btn icon srch" id="srchBtn" aria-label="Search the site" title="Search (press /)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="srch-l">Search</span><kbd>/</kbd></button>
+      <button class="btn icon" id="setBtn" popovertarget="settings" aria-label="Display settings" title="Display settings"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <a class="btn ig" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <a class="btn solid" href="https://www.youtube.com/@Themis-YT?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+  </div>
+</header>
+<div id="settings" popover class="pop" aria-label="Display settings">
+  <p class="serif" style="font-size:24px">Display</p>
+  <fieldset><legend>Theme</legend><div class="seg"><label><input type="radio" name="st-theme" value="auto"><span>Auto</span></label><label><input type="radio" name="st-theme" value="light"><span>Light</span></label><label><input type="radio" name="st-theme" value="dark"><span>Dark</span></label></div></fieldset>
+  <fieldset><legend>Text size</legend><div class="seg"><label><input type="radio" name="st-text" value="md"><span>Normal</span></label><label><input type="radio" name="st-text" value="lg"><span>Large</span></label><label><input type="radio" name="st-text" value="xl"><span>Larger</span></label></div></fieldset>
+  <fieldset><legend>Animations</legend><div class="seg"><label><input type="radio" name="st-motion" value="full"><span>On</span></label><label><input type="radio" name="st-motion" value="reduce"><span>Calm</span></label></div></fieldset>
+  <p class="muted" style="font-size:13px;margin-top:12px">Saved on this device.</p>
+  <button class="btn" popovertarget="settings" popovertargetaction="hide" style="margin-top:10px">Done</button>
+</div>
+
+<dialog id="srch" aria-label="Search the site">
+  <form method="dialog" class="srch-box" role="search">
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="srchQ" type="search" placeholder="Search notes, tools, terms, books" aria-label="Search" autocomplete="off" aria-controls="srchList">
+    <button class="btn" value="close" type="submit" aria-label="Close search">Esc</button>
+  </form>
+  <ul id="srchList" class="srch-list" role="listbox" aria-label="Results"></ul>
+  <p class="srch-tip muted">Try <button type="button" data-q="thesis">thesis</button> <button type="button" data-q="chiasmus">chiasmus</button> <button type="button" data-q="Gatsby">Gatsby</button> <button type="button" data-q="timer">timer</button></p>
+</dialog>
+<main id="main" tabindex="-1">
+<section class="view" data-view="notfound">
+  <div class="sec"><div class="wrap lost">
+    <p class="mega" aria-hidden="true">404</p>
+    <h2>This page isn't here</h2>
+    <p class="sub">The link might be old, or there's a typo. Everything that's on the site is one click away from here.</p>
+    <div class="row"><a class="btn solid" href="#home">Go home</a><a class="btn" href="#resources">Study tools</a><button class="btn" type="button" data-open-search>Search the site</button></div>
+  </div></div>
+</section>
+<!-- HOME -->
+<section class="view" data-view="home">
+  <div class="strip" role="img" aria-label="The channel banner: a painting of white horses rising out of a breaking wave"></div>
+  <div class="band hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="mega">Themis</p>
+        <h1>Educated students helping <span class="scribble">educate students<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 60 4, 120 18, 180 9 S 270 6, 296 12"/></svg></span></h1>
+        <p class="lede muted">I took AP Lang as a junior and got a <span class="circled">5<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M44 10 C 26 2, 6 14, 7 32 C 8 52, 40 58, 52 40 C 60 26, 50 10, 30 9"/></svg></span>. Now I'm breaking down each essay the way my teacher taught it to me.</p>
+        <span class="hand">no 50-term vocab lists, promise</span>
+        <div class="row">
+          <a class="btn solid" href="#q3">Start with Q3</a>
+          <a href="#resources" style="font-weight:600">or try the study tools</a>
+        </div>
+        <a class="resume" id="resume" href="#home" hidden><span class="label">Pick up where you left off</span><b id="resumeT"></b></a>
+        <p class="count" id="count"></p>
+      </div>
+      <div>
+        <span class="newest">newest one</span>
+        <a class="poster" href="#q2"><img src="/img/q2.jpg" alt="Thumbnail for the Q2 rhetorical analysis video">
+          <span class="play"><b><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></b></span></a>
+        <h3 style="margin-top:18px"><a href="#q2" style="text-decoration:none">The only seven rhetorical choices you need to know</a></h3>
+        <p class="meta" style="color:var(--bandsoft);margin-top:6px"><span>AP Lang Q2</span><span>15:07</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="wrap">
+    <h2>How to get a 5 on AP Lang</h2>
+    <p class="sub">Two essays down, one to go. I did Q3 first because honestly it's the easiest.</p>
+    <div class="path" id="homePath"></div>
+  </div></div>
+
+  <div class="sec shelf" style="padding-top:0"><div class="wrap">
+    <h2>Evidence in your back pocket</h2>
+    <p class="sub">For Q3 you only need one or two examples you actually know. Classics are good ones because the grader has probably read them too. Hover or tap a picture to see it in color.</p>
+    <div class="books">
+      <figure tabindex="0" class="book b1"><div class="duo"><img src="/img/homer.jpg" alt="Marble bust of Homer" loading="lazy"></div><figcaption><p class="label">Homer</p><h3>The Odyssey</h3><p>Ten years just trying to get home. Works for persistence, temptation, loyalty, pretty much any "journey" prompt.</p></figcaption></figure>
+      <figure tabindex="0" class="book b2"><div class="duo"><img src="/img/dostoevsky.jpg" alt="Portrait of Fyodor Dostoevsky, painted by Vasily Perov in 1872" loading="lazy"></div><figcaption><p class="label">Fyodor Dostoevsky</p><h3>Crime and Punishment</h3><p>A broke student decides he's above the rules, then guilt eats him alive. Great for morality or ambition.</p></figcaption></figure>
+      <figure tabindex="0" class="book b3"><div class="duo"><img src="/img/garcia-marquez.jpg" alt="Gabriel García Márquez waving, 2009" loading="lazy"></div><figcaption><p class="label">Gabriel García Márquez</p><h3>One Hundred Years of Solitude</h3><p>Seven generations of one family repeating the same mistakes. Use it for history repeating itself, memory, or isolation.</p></figcaption></figure>
+      <figure tabindex="0" class="book b4"><div class="duo"><img src="/img/woolf.jpg" alt="Photograph of Virginia Woolf in 1902 by George Charles Beresford" loading="lazy"></div><figcaption><p class="label">Virginia Woolf</p><h3>A Room of One's Own</h3><p>My actual evidence on the 2026 exam. Who gets money and space to write, and what happens to everyone who doesn't.</p></figcaption></figure>
+    </div>
+    <div class="books row2">
+      <figure tabindex="0" class="book b5"><div class="duo"><img src="/img/douglass.jpg" alt="Photograph of Frederick Douglass, around 1879, by George Kendall Warren" loading="lazy"></div><figcaption><p class="label">Frederick Douglass</p><h3>Narrative of the Life of Frederick Douglass</h3><p>He teaches himself to read because he figures out that's exactly what they don't want. Education, power, freedom.</p></figcaption></figure>
+      <figure tabindex="0" class="book b6"><div class="duo"><img src="/img/thoreau.jpg" alt="Daguerreotype of Henry David Thoreau, 1856, by Benjamin D. Maxham" loading="lazy"></div><figcaption><p class="label">Henry David Thoreau</p><h3>Walden and Civil Disobedience</h3><p>Two years alone in a cabin, plus a night in jail for not paying a tax. Simplicity, conscience, breaking unjust rules.</p></figcaption></figure>
+      <figure tabindex="0" class="book b7"><div class="duo"><img src="/img/wollstonecraft.jpg" alt="Portrait of Mary Wollstonecraft, painted by John Opie around 1797" loading="lazy"></div><figcaption><p class="label">Mary Wollstonecraft</p><h3>A Vindication of the Rights of Woman</h3><p>1792, arguing girls only seem less rational because nobody bothers to educate them. Equality, education, who gets to think.</p></figcaption></figure>
+      <figure tabindex="0" class="book b8"><div class="duo"><img src="/img/fitzgerald.jpg" alt="Publicity photograph of F. Scott Fitzgerald, 1921" loading="lazy"></div><figcaption><p class="label">F. Scott Fitzgerald</p><h3>The Great Gatsby</h3><p>A guy rebuilds his whole life to win back one person and it still isn't enough. Ambition, the past, the American Dream.</p></figcaption></figure>
+    </div>
+    <p class="more-books"><a href="#reading">More books students use on the exam</a></p>
+    <p class="credits">Pictures: <a href="https://commons.wikimedia.org/wiki/File:Homer_British_Museum.jpg" target="_blank" rel="noopener">bust of Homer, British Museum</a> (public domain). <a href="https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Vasily Perov, Portrait of Dostoevsky, 1872</a> (public domain). <a href="https://commons.wikimedia.org/wiki/File:Gabriel_Garcia_Marquez,_2009.jpg" target="_blank" rel="noopener">Gabriel García Márquez, 2009</a>, by Festival Internacional de Cine en Guadalajara, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped and recolored. <a href="https://commons.wikimedia.org/wiki/File:George_Charles_Beresford_-_Virginia_Woolf_in_1902_-_Restoration.jpg" target="_blank" rel="noopener">George Charles Beresford, Virginia Woolf, 1902</a> (public domain). <a href="https://commons.wikimedia.org/wiki/File:Frederick_Douglass_(circa_1879)_(cropped).jpg" target="_blank" rel="noopener">George Kendall Warren, Frederick Douglass, around 1879</a> (public domain, National Archives). <a href="https://commons.wikimedia.org/wiki/File:Benjamin_D._Maxham_-_Henry_David_Thoreau_-_Restored.jpg" target="_blank" rel="noopener">Benjamin D. Maxham, Thoreau, 1856</a> (public domain). <a href="https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg" target="_blank" rel="noopener">John Opie, Mary Wollstonecraft, around 1797</a> (public domain). <a href="https://commons.wikimedia.org/wiki/File:F_Scott_Fitzgerald_1921.jpg" target="_blank" rel="noopener">F. Scott Fitzgerald, 1921</a> (public domain). All via Wikimedia Commons.</p>
+  </div></div>
+
+  <div class="sec" style="padding-top:0"><div class="wrap">
+    <h2>The formula</h2>
+    <p class="sub">Every choice you write about on Q2 gets the same three questions.</p>
+    <div class="formula" id="formula"></div>
+    <p class="big-q">If it fits any speech, it isn't commentary.</p>
+    <p class="muted" style="margin-top:8px">Please don't write "grabs the reader's attention." You'll get a zero for that sentence.</p>
+  </div></div>
+
+  <div class="band sec" id="rubricBand"><div class="wrap">
+    <h2>Every essay is out of six</h2>
+    <div class="rubric">
+      <svg class="grade" viewBox="0 0 220 140" aria-hidden="true"><path d="M30 78 C 22 30, 110 12, 170 30 C 214 44, 206 108, 140 122 C 80 134, 26 118, 34 70"/><text x="110" y="92" text-anchor="middle">6/6</text></svg>
+      <div><p class="n">1</p><h3>Thesis</h3><p class="x">Pick a side in one sentence. That's the point.</p></div>
+      <div><p class="n">4</p><h3>Evidence and commentary</h3><p class="x">Most of your score lives here.</p></div>
+      <div><p class="n">1</p><h3>Sophistication</h3><p class="x">The complexity point. People overthink it.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- VIDEOS -->
+<section class="view" data-view="videos">
+  <div class="sec"><div class="wrap">
+    <h2>Videos</h2>
+    <p class="sub">Each one has a lesson page with chapters, my notes, and practice.</p>
+    <div class="path" id="allPath"></div>
+  </div></div>
+</section>
+
+<!-- LESSON -->
+<section class="view" data-view="lesson">
+  <div class="wrap">
+    <p class="crumbs"><a href="#videos">Videos</a> / How to get a 5 on AP Lang / <span id="crumb"></span></p>
+    <div class="lesson">
+      <div>
+        <div id="player"></div>
+        <h1 id="lTitle"></h1>
+        <p class="meta" id="lMeta" style="margin-top:10px"></p>
+        <div class="tabs" role="tablist">
+          <button role="tab" data-tab="guide" aria-selected="true">Notes</button>
+          <button role="tab" data-tab="chapters" aria-selected="false">Chapters</button>
+          <button role="tab" data-tab="about" aria-selected="false">About this video</button>
+        </div>
+        <div class="panel" id="panel"></div>
+      </div>
+      <aside class="side">
+        <p class="label">The series</p>
+        <h3>How to get a 5 on AP Lang</h3>
+        <div class="progress"><i id="bar"></i></div>
+        <p class="label" id="progTxt" style="margin-top:8px"></p>
+        <ol class="course" id="course"></ol>
+        <label class="watch"><input type="checkbox" id="watched"> I watched this one</label>
+        <a class="btn solid" id="nextBtn" href="#" style="margin-top:12px"></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- STUDY TOOLS -->
+<section class="view" data-view="resources">
+  <div class="sec"><div class="wrap">
+    <h2>Study tools</h2>
+    <p class="sub">My notes from each video, plus a few things I wish I'd had when I was studying.</p>
+    <div class="paths">
+      <div><p class="label">Learn it</p>
+        <a href="#q3">Q3 argument notes</a><a href="#q2">Q2 rhetorical analysis notes</a><a href="#rubrics">Rubrics in plain English</a><a href="#glossary">Glossary</a><a href="#reading">Reading list</a></div>
+      <div><p class="label">Practice it</p>
+        <a href="#drill">Drill one part of an essay</a><a href="#quiz">Name that choice quiz</a><a href="#thesis">Thesis checker</a><a href="#prompts">Practice prompts</a></div>
+      <div><p class="label">Plan and time it</p>
+        <a href="#outline">Q3 outline builder</a><a href="#timer">Exam timer</a></div>
+      <div class="prog" id="prog" aria-live="polite"></div>
+    </div>
+    </div>
+  </div></div>
+
+
+  <div class="sec" id="drill" style="padding-top:0"><div class="wrap">
+    <h2>Drill one part</h2>
+    <p class="sub">Pick an essay and the part you want to get better at. Warm-up gives you hints, exam mode gives you a clock.</p>
+    <div class="dpick">
+      <fieldset><legend>Essay</legend><div class="seg"><label><input type="radio" name="d-q" value="q3" checked><span>Q3 argument</span></label><label><input type="radio" name="d-q" value="q2"><span>Q2 rhetorical analysis</span></label></div></fieldset>
+      <fieldset><legend>Part</legend><div class="seg" id="dParts"></div></fieldset>
+      <fieldset><legend>Mode</legend><div class="seg"><label><input type="radio" name="d-mode" value="warm" checked><span>Warm-up</span></label><label><input type="radio" name="d-mode" value="exam"><span>Exam mode</span></label></div></fieldset>
+    </div>
+    <div class="dcard" id="dCard"></div>
+  </div></div>
+  <div class="sec quiz" id="quiz" style="padding-top:0"><div class="wrap">
+    <h2>Name that choice</h2>
+    <p class="sub">Every line here is from a speech I used in the Q2 video. Which of the seven is it?</p>
+    <div class="seg" id="qLevel" style="margin-top:18px" role="radiogroup" aria-label="Quiz difficulty"><label><input type="radio" name="q-lvl" value="3"><span>Easy: 3 choices</span></label><label><input type="radio" name="q-lvl" value="7" checked><span>Full: all 7</span></label></div>
+    <p class="label" id="qNum" style="margin-top:22px"></p>
+    <p class="q" id="qText"></p>
+    <div class="opts" id="qOpts"></div>
+    <p class="fb" id="qFb" aria-live="polite"></p>
+    <div class="row"><button id="qNext" class="btn solid" hidden>Next one</button><button id="qAgain" class="btn" hidden>Start over</button><button id="qMissed" class="btn" hidden>Redo the ones I missed</button></div>
+  </div></div>
+
+  <div class="sec" id="outline" style="padding-top:0"><div class="wrap">
+    <h2>Q3 outline builder</h2>
+    <p class="sub">Type the claim, pick a side, fill in what you can. You only need one or two pieces of evidence.</p>
+    <div class="ob">
+      <div class="full"><label for="ob-claim">The claim in the prompt</label><textarea id="ob-claim" placeholder="e.g. Never be limited by other people's limited imaginations"></textarea></div>
+      <div class="full side-pick"><label><input type="radio" name="ob-side" id="ob-for" value="for"> I agree</label><label><input type="radio" name="ob-side" id="ob-against" value="against"> I disagree</label></div>
+      <div><label for="ob-ev1">Evidence 1 (a book, movie, event, anything)</label><textarea id="ob-ev1" placeholder="e.g. Virginia Woolf, A Room of One's Own"></textarea></div>
+      <div><label for="ob-ev2">Evidence 2 (optional)</label><textarea id="ob-ev2"></textarea></div>
+      <div class="full"><label for="ob-counter">The extreme case, where your side breaks</label><textarea id="ob-counter" placeholder="e.g. Kanye, tuning everyone out went badly"></textarea></div>
+    </div>
+    <details><summary>Stuck? The six outline questions</summary><div class="qs" id="qsRes"></div></details>
+    <div class="row"><button class="btn solid" id="obCopy">Copy my outline</button><button class="btn" id="obClear">Clear</button></div>
+    <pre class="out" id="obOut"></pre>
+  </div></div>
+
+
+
+  <div class="sec" id="reading" style="padding-top:0"><div class="wrap">
+    <h2>The AP Lang reading list</h2>
+    <p class="sub">Books, speeches and essays that come up again and again in AP Lang, either as Q3 evidence or as the kind of writing you'll analyze on Q2. Pick a theme to see what fits.</p>
+    <div class="chips" id="rlChips" role="group" aria-label="Filter by theme"></div>
+    <ul class="rl" id="rlList"></ul>
+    <p class="credits">New pictures here, all public domain via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-60_by_Brady,_1862.jpg" target="_blank" rel="noopener">Mathew Brady, Abraham Lincoln, 1862</a>. <a href="https://commons.wikimedia.org/wiki/File:Martin_Luther_King_Jr_NYWTS_4.jpg" target="_blank" rel="noopener">Walter Albertin, Martin Luther King Jr., 1964</a> (Library of Congress, New York World-Telegram collection). <a href="https://commons.wikimedia.org/wiki/File:RothwellMaryShelley.jpg" target="_blank" rel="noopener">Richard Rothwell, Mary Shelley, 1840</a>. <a href="https://commons.wikimedia.org/wiki/File:Shakespeare.jpg" target="_blank" rel="noopener">Chandos portrait of Shakespeare, around 1611</a>. <a href="https://commons.wikimedia.org/wiki/File:Jonathan_Swift_by_Charles_Jervas_detail.jpg" target="_blank" rel="noopener">Charles Jervas, Jonathan Swift, 1710</a>. <a href="https://commons.wikimedia.org/wiki/File:Ralph_Waldo_Emerson_ca1857_retouched.jpg" target="_blank" rel="noopener">Southworth and Hawes, Ralph Waldo Emerson, around 1857</a>. Cropped and recolored. The rest are credited on the home page.</p>
+  </div></div>
+  <div class="sec" id="glossary" style="padding-top:0"><div class="wrap">
+    <h2>Glossary</h2>
+    <p class="sub">Every term from the Q2 video, grouped under its umbrella word. Remember: the umbrella word explained well beats the fancy word explained badly.</p>
+    <input type="text" id="gl-q" placeholder="Search a term, like chiasmus" aria-label="Search the glossary" style="max-width:420px;margin-top:20px">
+    <div class="gl" id="glList"></div>
+  </div></div>
+
+  <div class="sec" id="thesis" style="padding-top:0"><div class="wrap split">
+    <div>
+      <h2>Thesis checker</h2>
+      <p class="sub">Paste a thesis and pick the essay. It catches the obvious stuff, like not picking a side. It's not a grader.</p>
+      <div class="side-pick" style="margin-top:18px"><label><input type="radio" name="tc-q" id="tc-q1" value="q1"> Q1</label><label><input type="radio" name="tc-q" id="tc-q2" value="q2"> Q2</label><label><input type="radio" name="tc-q" id="tc-q3" value="q3" checked> Q3</label></div>
+      <textarea id="tc-text" aria-label="Your thesis" style="margin-top:12px;min-height:110px" placeholder="e.g. Striving for perfection does more harm than good, because it turns every small mistake into a failure."></textarea>
+    </div>
+    <ul class="checks" id="tcOut" aria-live="polite"></ul>
+  </div></div>
+
+  <div class="sec" id="prompts" style="padding-top:0"><div class="wrap">
+    <h2>Practice prompts</h2>
+    <p class="sub">Q3-style claims I wrote for practice (not real exam prompts). Pick one, outline it with the six questions, then write it in 40 minutes.</p>
+    <p class="prompt" id="prText"></p>
+    <div class="row"><button class="btn solid" id="prNew">Give me another</button><a class="btn" href="#outline">Outline it</a><a class="btn" href="#timer">Time it</a></div>
+  </div></div>
+  <div class="band sec" id="timer"><div class="wrap timer">
+    <div>
+      <h2>Exam timer</h2>
+      <p class="muted" style="margin-top:10px;font-size:18px">The free-response section is 2 hours and 15 minutes, and that includes a 15-minute reading period. Split evenly, that's 40 minutes per essay. I'd give Q2 a little extra.</p>
+      <p class="muted" style="margin-top:10px;font-size:14px">Timing from the College Board's AP Lang exam page.</p>
+    </div>
+    <div>
+      <p class="clock" id="clock" aria-live="off">15:00</p>
+      <p class="phase" id="phase">reading period</p>
+      <div class="segs" id="segs"></div>
+      <p class="meta"><span>Read</span><span>Q1</span><span>Q2</span><span>Q3</span></p>
+      <div class="row"><button class="btn solid" id="tGo">Start</button><button class="btn" id="tSkip">Skip ahead</button><button class="btn" id="tReset">Reset</button></div>
+    </div>
+  </div></div>
+</section>
+
+
+<!-- RUBRICS -->
+<section class="view" data-view="rubrics">
+  <div class="sec"><div class="wrap">
+    <h2>Rubrics, in plain English</h2>
+    <p class="sub">All three essays get scored on the same three rows. Here's what each row actually wants, and a way to score your own practice essays. I wrote this from the College Board's <a href="https://apcentral.collegeboard.org/media/pdf/ap26-sg-english-language.pdf" target="_blank" rel="noopener">2026 scoring guidelines</a>, so check those for the official wording.</p>
+    <div class="qtabs" role="tablist" id="qtabs"><button role="tab" data-q="q1">Q1: synthesis</button><button role="tab" data-q="q2">Q2: rhetorical analysis</button><button role="tab" data-q="q3">Q3: argument</button><span class="ind" aria-hidden="true"></span></div>
+    <div id="rubricPanel" class="rp"></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" data-view="about">
+  <div class="sec"><div class="wrap split">
+    <div class="prose">
+      <h2>About</h2>
+      <p style="margin-top:20px">Hey, I'm Alex Liu. I'm a senior, and I took AP Lang last year as a junior. I got a 5 on the 2026 exam and averaged around a 96 to a 98 in the class.</p>
+      <p>My teacher was a former AP grader with over 30 years of experience, and her students averaged around a 4.23 on the exam. So I was in very good hands. Themis is me passing that on.</p>
+      <p>The name comes from the Greek goddess of justice and fair judgment (that's the scales in the logo). And the book is there because, well, it's an English channel.</p>
+      <p>Next up is Q1, the synthesis essay.</p>
+    </div>
+    <div>
+      <svg class="mark" viewBox="0 0 1024 1024" style="width:min(100%,300px);margin-inline:auto;display:block" role="img" aria-label="Themis logo"><use href="#logo"/></svg>
+      <p class="hand" style="text-align:center;margin-top:20px;transform:rotate(-3deg)">keep it simple, then explain it really well</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" data-view="contact">
+  <div class="sec"><div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">Got a prompt you want me to break down? Here's where to find me.</p>
+    <div class="reach">
+      <div><p class="serif">YouTube</p><p class="muted">Comment on any video. I read them, and they help me pick what's next.</p><a class="btn" href="https://www.youtube.com/@Themis-YT" target="_blank" rel="noopener">Open the channel</a></div>
+      <div><p class="serif">Instagram</p><p class="muted">Clips and quick tips between videos. DMs are open.</p><a class="btn ig" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener">@themis.yt</a></div>
+      <div><p class="serif">Email</p><p class="muted">For collabs or anything longer than a comment: <a class="mail" href="mailto:themisyoutube@gmail.com"><b class="mailtxt">themisyoutube@gmail.com</b></a></p><button class="btn" id="copyMail">Copy email</button></div>
+    </div>
+  </div></div>
+</section>
+</main>
+<button class="totop" id="totop" type="button" aria-label="Back to top" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<footer class="band"><div class="wrap foot">
+  <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><use href="#logo"/></svg>
+  <div><p class="serif" style="font-size:26px">Themis</p><p class="muted">Made by Alex Liu, 2026 · <a class="mail" href="mailto:themisyoutube@gmail.com"><span class="mailtxt">themisyoutube@gmail.com</span></a></p></div>
+  <div class="end">
+    <a class="btn ig" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn solid" href="https://www.youtube.com/@Themis-YT" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</div></footer>
+
+<script>
+{
+const INSTAGRAM_URL = 'https://www.instagram.com/themis.yt/';
+// claude.ai pages can't show YouTube players, so videos open on YouTube.
+// On your own host (GitHub Pages, Netlify), set this to true to play them right on the page.
+const EMAIL = 'themisyoutube@gmail.com';
+const EMBED = true;
+const EXAM = new Date(2027, 4, 12); // AP Lang exam, May 12, 2027
+
+const YT = 'https://www.youtube.com/watch?v=';
+const toSec = t => t.split(':').reduce((a, b) => a * 60 + +b, 0);
+const arrow = '<svg aria-hidden="true" width="80" height="30" viewBox="0 0 120 40"><path d="M4 20 H110 M94 6 L112 20 L94 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const playIcon = '<span class="play"><b><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></b></span>';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const videos = [
+ {key:'q3', id:'Y991tdONaQs', img:'/img/q3.jpg', short:'Q3: the argument essay', tag:'AP Lang Q3',
+  title:'You can write about anything in AP Lang: Question 3 argument breakdown', len:'21:17', date:'Sep 24, 2026',
+  blurb:'No evidence given, so you bring your own. I show how I outlined mine in five minutes, then go through a 6/6 essay about looksmaxxing and Mean Girls.',
+  about:'How to get the max points on the Q3 argument, and why you can write about literally anything and still get a perfect score.',
+  chapters:[['0:00','Intro'],['1:24','What Q3 is'],['2:20','The rubric'],['3:00','The thesis'],['4:51','Choosing evidence'],['6:01','Six questions to outline in 5 minutes'],['8:03','Commentary'],['8:44','The complexity point'],['9:39','The counterargument move'],['10:34','My real 2026 exam essay'],['12:02','A 6/6 example essay'],['12:48','My outline'],['14:10','The intro paragraph'],['15:14','Body paragraph 1: looksmaxxing'],['16:50','Body paragraph 2: Mean Girls'],['18:02','The counterargument paragraph'],['19:12','The conclusion'],['19:56','Recap']]},
+ {key:'q2', id:'0UkjRRVk-JA', img:'/img/q2.jpg', short:'Q2: rhetorical analysis', tag:'AP Lang Q2',
+  title:'The only seven rhetorical choices you need to know', len:'15:07', date:'Oct 5, 2026',
+  blurb:'Forget the 50 terms. Seven choices and one formula, with King, Kennedy, David Foster Wallace and Dr. Seuss as the examples.',
+  about:'Q2 is arguably the hardest part of the exam. This is how I got through it: seven choices, one formula, and a real speech for each.',
+  chapters:[['0:00','Rhetorical analysis strategy'],['1:08','The analysis formula'],['2:13','Repetition'],['4:08','Contrast'],['5:55','Anecdotes'],['7:30','Figurative language'],['9:25','Tone shifts'],['10:49','Sentence structure'],['12:05','Punctuation'],['13:19','Practice and recap']]}
+];
+
+const sixQs = ["If I'm against it, where does this statement fail?","If I'm for it, where does it hold true?","What have I watched, read, or listened to that shows this?","What did I just learn in school? History class is full of examples.","What am I super passionate about?","Personal experience? Last resort, but have it ready."];
+const notes = (label, lines) => `<div class="notes"><p class="label">${label}</p>${lines.map(l => `<span class="hand">${l}</span>`).join('')}</div>`;
+
+const choices = [
+ ['Repetition','c-blue','Anaphora, epistrophe, parallelism, alliteration, or just one word that keeps coming back.','I have a dream that one day this nation will rise up...','Martin Luther King Jr., March on Washington, 1963','He opens four sentences in a row the same way, and the list turns into a chant. The crowd stops just listening and starts waiting for the next one. Equality starts to feel like something they all want, not something he\'s asking for.'],
+ ['Contrast','c-blue','Juxtaposition, antithesis, oxymoron, paradox, chiasmus.','Ask not what your country can do for you; ask what you can do for your country.','John F. Kennedy, inaugural address, 1961','You expect a promise and you get a challenge instead. It\'s his first speech as president, in the middle of the Cold War, and he needs people willing to give something up. Flipping the sentence makes that sound like common sense.'],
+ ['Anecdote','c-blue','A short story the speaker tells to make a point.','How\'s the water?','David Foster Wallace, Kenyon College commencement, 2005','Two young fish don\'t know what water is. The story makes the idea concrete: the most obvious stuff is the hardest to notice. He also admits openings like this are a cliché, which gets a skeptical room on his side. Tip: ask why the story comes before the argument.'],
+ ['Figurative language','c-blue','Metaphor, simile, personification, hyperbole, imagery.','Keep what has substance, and get rid of the hot air.','Dr. Seuss, Lake Forest College, 1977 (my paraphrase)','He compares life to popovers, which are mostly air. Everyone was ready for big serious wisdom from a famous author and got a funny little poem. Because he won\'t act self-important, you trust the advice more.'],
+ ['Tone shifts','c-purple','Where the attitude changes, and why it changes there.','...we\'ve come to our nation\'s capital to cash a check.','Martin Luther King Jr., before the dream section','He goes from indignant to hopeful. He needs the crowd angry enough to keep pushing but hopeful enough not to quit, and the shift gives them both. Point to the exact pivot, and use real tone words (never "happy").'],
+ ['Sentence structure','c-purple','Long versus short, and what each one does.','But it will be.','David Foster Wallace, This Is Water','First a huge pile-up sentence about a terrible trip to the supermarket, one annoyance after another. Then four words. Long sentences wear you out. Short ones hit.'],
+ ['Punctuation','c-purple','Dashes, colons, questions. Connect the mark to what it does.','...the torch has been passed to a new generation of Americans, born in this century, tempered by war...','John F. Kennedy, inaugural address','In the speech, dashes break into his own sentence to put a spotlight on who this generation is. A dash is like an arrow pointing at something.']
+];
+
+const guides = {
+q3: `<div class="guide">
+ <div class="g"><div><h3>What Q3 is</h3><p>The prompt gives you a quote or a claim, and you argue how far it's true. Agree or disagree, your call. Here's the part that scared me at first: you get zero evidence. Q1 gives you six or seven sources and Q2 gives you a whole passage. Here you bring your own.</p><p>It's still the fastest one to write, which saves you time for Q2.</p></div>${notes('My notes',['easiest one','save time for Q2'])}</div>
+ <div class="g"><div><h3>The rubric</h3><p><b class="c-green">1 point</b> for the thesis, <b class="c-blue">up to 4</b> for evidence and commentary, and <b class="c-purple">1 point</b> for sophistication (most people call it the complexity point).</p></div>${notes('Colors',['green = thesis','blue = evidence','purple = complexity'])}</div>
+ <div class="g"><div><h3 class="c-green">The thesis</h3><p>Keep it really simple. There's no wrong answer, but you have to take a side. "Both sides have good points" isn't a thesis, you're just restating the prompt.</p><p class="quote">Striving for perfection is harmful.</p><p class="src">That's a whole thesis. Done.</p><p>I'd skip the roadmap. Listing your reasons up front boxes you in, and if you change your mind about a piece of evidence halfway through, your thesis won't match your essay anymore.</p></div>${notes('My notes',['"I believe this because..."','basically a free point'])}</div>
+ <div class="g"><div><h3 class="c-blue">Choosing evidence</h3><p>Some people make lists of books and movies to prep. Those can help, but for me it was just one more overwhelming thing. So I ask myself these six questions instead:</p><div class="qs">${sixQs.map(q => `<p>${q}</p>`).join('')}</div><p style="margin-top:14px">You only need one or two pieces of evidence. On my exam, one of the only things on my scrap paper was "Virginia Woolf," because we'd just finished <i>A Room of One's Own</i> in English.</p></div>${notes('My notes',['a friend used One Piece','1 or 2 is enough'])}</div>
+ <div class="g"><div><h3 class="c-gold">Commentary</h3><p>Commentary (or "line of reasoning") sounds fancy, but it just means: how does this connect back to your thesis? After each piece of evidence, say why it proves your point. Your example can be as random as you want, as long as you show the reader how it answers the prompt.</p></div>${notes('My notes',['always connect it back'])}</div>
+ <div class="g"><div><h3 class="c-purple">The complexity point</h3><p>People overthink this one. There are two ways to get it, and I'd do both:</p><ol><li>Write a counterargument paragraph instead of a normal conclusion.</li><li>Put the bigger picture (what your argument means, or where it stops working) into your commentary. That also pushes your evidence score from a 3 to a 4.</li></ol></div>${notes('My notes',['do both','end on the counterargument'])}</div>
+ <div class="g"><div><h3>The counterargument move</h3><p>When you outline, think of an example that breaks your thesis. Go for the extremes. Then admit it and adjust: "While this may be true..." Now your argument is more nuanced, and that's what they want.</p><p>My 2026 prompt was a line from Mae Jemison about never being limited by other people's limited imaginations. My evidence was Virginia Woolf. My counterargument was Kanye, where tuning everyone out went really wrong.</p></div>${notes('My example',['Woolf: proves it','Kanye: where it breaks'])}</div>
+ <p><a class="btn" href="#outline">Try the outline builder</a></p>
+</div>`,
+q2: `<div class="guide">
+ <div class="g"><div><h3>The trap</h3><p>Most people treat Q2 like a vocab test and memorize 50 terms. But naming a device isn't analysis. The rubric rewards explaining how the choice works, and the label barely matters if you explain it well.</p></div>${notes('My notes',['not a vocab test'])}</div>
+ <div class="g"><div><h3>The formula</h3><p>Every time, three steps:</p><ol><li><b class="c-blue">Device.</b> What is the speaker actually doing?</li><li><b class="c-gold">Effect.</b> What does that do to the audience right then?</li><li><b class="c-green">Purpose.</b> How does that help the speaker's bigger goal?</li></ol><p>If your sentence could describe any speech ever written, it's too vague. Not sure of the exact term? Use the umbrella word. Repetition explained well beats epistrophe explained badly.</p></div>${notes('My notes',['device, effect, purpose','be specific!'])}</div>
+ <div><h3>The seven choices</h3><p class="muted" style="margin-top:6px">The first four are the most common, but they won't show up every time. The last three are in every speech, article and argument ever written.</p>
+ ${choices.map((c,i) => `<div class="choice"><p class="num ${c[1]}">${i+1}</p><div><h3>${c[0]}</h3><p class="muted">${c[2]}</p><p class="quote">${c[3]}</p><p class="src">${c[4]}</p><p style="margin-top:10px">${c[5]}</p></div></div>`).join('')}
+ </div>
+ <div class="g"><div><h3>Your turn</h3><p>Which of the seven is this? Run the formula before you open my answer.</p><p class="quote">The world will little note, nor long remember what we say here, but it can never forget what they did here.</p><p class="src">Abraham Lincoln, Gettysburg Address</p><details><summary>My answer</summary><p><b>Contrast.</b> <span class="c-blue">Device:</span> Lincoln sets what the speakers say here against what the soldiers did. <span class="c-gold">Effect:</span> he shrinks his own words so the soldiers' sacrifice feels huge. <span class="c-green">Purpose:</span> by playing down the ceremony, he turns everyone toward the unfinished work, which is exactly what he asks them to finish next. Bonus points if you also caught the repetition of "here."</p></details></div>${notes('My notes',['pause and try it first'])}</div>
+ <p><a class="btn" href="#quiz">Take the quiz</a></p>
+</div>`
+};
+
+/* home + videos lists */
+const step = (v, i) => `<div class="step"><p class="num">${i + 1}</p><div><p class="label">${v.tag} · ${v.len}</p><h3><a href="#${v.key}">${esc(v.title)}</a></h3><p class="d">${esc(v.blurb)}</p></div><a class="poster" href="#${v.key}"><img src="${v.img}" alt="Thumbnail for ${esc(v.short)}">${playIcon}</a></div>`;
+const later = `<div class="step later"><p class="num">3</p><div><p class="label">AP Lang Q1 · coming next</p><h3>The synthesis essay</h3><p class="d">Subscribe so you don't miss it.</p></div><div class="ph">in the works</div></div>`;
+$('#homePath').innerHTML = videos.map(step).join('') + later;
+$('#allPath').innerHTML = videos.map(step).join('') + later;
+$('#formula').innerHTML = [['Device','c-blue','What did the speaker do?'],['Effect','c-gold','What does it do to the audience?'],['Purpose','c-green','How does that serve the bigger goal?']]
+  .map(f => `<div class="f"><p class="${f[1]}">${f[0]}</p><p class="muted">${f[2]}</p></div>`).join(`<div class="arrow">${arrow}</div>`);
+$('#qsRes').innerHTML = sixQs.map(q => `<p>${esc(q)}</p>`).join('');
+document.querySelectorAll('.ig').forEach(a => a.href = INSTAGRAM_URL);
+document.querySelectorAll('.mail').forEach(a => a.href = 'mailto:' + EMAIL);
+document.querySelectorAll('.mailtxt').forEach(b => b.textContent = EMAIL);
+$('#copyMail').addEventListener('click', e => {
+  const b = e.currentTarget;
+  navigator.clipboard.writeText(EMAIL).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy email', 1500); })
+    .catch(() => { b.textContent = EMAIL; });
+});
+
+/* countdown */
+{
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const days = Math.round((EXAM - t) / 864e5);
+  $('#count').innerHTML = days > 0 ? `<b>${days}</b> days until the 2027 AP Lang exam (May 12)` : days === 0 ? '<b>Today</b> is AP Lang. You got this.' : '';
+}
+
+/* watched progress */
+let seen = {};
+try { seen = JSON.parse(localStorage.getItem('themis-watched') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('themis-watched', JSON.stringify(seen)); } catch (e) {} };
+
+let cur = null, tab = 'guide';
+function renderPanel() {
+  const v = cur;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  if (tab === 'guide') $('#panel').innerHTML = guides[v.key];
+  else if (tab === 'chapters') $('#panel').innerHTML = v.chapters.map(c => `<a class="chap" href="${YT}${v.id}&t=${toSec(c[0])}s" target="_blank" rel="noopener"><time>${c[0]}</time><span>${esc(c[1])}</span></a>`).join('') + `<p class="muted" style="margin-top:14px">Each one opens the video on YouTube at that spot.</p>`;
+  else $('#panel').innerHTML = `<div class="prose"><p>${esc(v.about)}</p><p class="muted">Posted ${v.date}. ${v.len} long.</p><p><a class="btn solid" href="${YT}${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></p></div>`;
+}
+function renderLesson(v) {
+  cur = v;
+  $('#crumb').textContent = v.short;
+  $('#player').innerHTML = EMBED
+    ? `<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`
+    : `<a class="poster" href="${YT}${v.id}" target="_blank" rel="noopener" aria-label="Play ${esc(v.title)} on YouTube"><img src="${v.img}" alt="">${playIcon}</a>`;
+  $('#lTitle').textContent = v.title;
+  $('#lMeta').innerHTML = `<span>${v.tag}</span><span>${v.len}</span><span>${v.date}</span><span>${v.chapters.length} chapters</span>`;
+  $('#course').innerHTML = videos.map((x, i) => `<li class="${seen[x.key] ? 'done' : ''}"><a href="#${x.key}" ${x === v ? 'aria-current="page"' : ''}><span class="dot">${seen[x.key] ? '✓' : i + 1}</span><span>${esc(x.short)}<small>${x.len}</small></span></a></li>`).join('')
+    + `<li class="later"><span class="dot">3</span><span>Q1: the synthesis essay<small>coming next</small></span></li>`;
+  const n = videos.filter(x => seen[x.key]).length;
+  $('#bar').style.transform = `scaleX(${n / 3})`;
+  $('#progTxt').textContent = `${n} of 3 watched`;
+  $('#watched').checked = !!seen[v.key];
+  const nx = videos[videos.indexOf(v) + 1];
+  $('#nextBtn').href = nx ? '#' + nx.key : '#resources';
+  $('#nextBtn').textContent = nx ? 'Next: ' + nx.short : 'Go to the study tools';
+  renderPanel();
+}
+
+/* routing: every page has its own address, so reload, back, forward and shared links all land in the same spot */
+const TOOLS = ['quiz', 'outline', 'timer', 'glossary', 'thesis', 'prompts', 'reading', 'drill'];
+const PATHS = EMBED && location.protocol !== 'file:'; // the live site uses real paths; previews use #hash
+const isRoute = n => n === 'home' || n === 'notfound' || TOOLS.includes(n) || videos.some(x => x.key === n) || !!document.querySelector(`section.view[data-view="${n}"]`);
+function curName() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (PATHS) { if (h && isRoute(h)) return h; const p = location.pathname.replace(/^\/+|\/+$/g, '').split('/').pop(); return !p || p === 'index.html' ? 'home' : isRoute(p) ? p : 'notfound'; }
+  return !h ? 'home' : isRoute(h) ? h : (document.getElementById(h) ? 'home' : 'notfound');
+}
+const urlFor = n => PATHS ? (n === 'home' ? '/' : '/' + n + '/') : '#' + n;
+if (PATHS) {
+  const n = curName();
+  if (location.hash && isRoute(location.hash.slice(1))) history.replaceState(history.state, '', urlFor(n));
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const saveY = () => { try { history.replaceState({ ...(history.state || {}), y: scrollY }, ''); sessionStorage.setItem('themis-y:' + curName(), String(Math.round(scrollY))); } catch (e) {} };
+let yT; addEventListener('scroll', () => { clearTimeout(yT); yT = setTimeout(saveY, 150); }, { passive: true });
+addEventListener('pagehide', saveY);
+function go(n) {
+  if (n === curName() && !TOOLS.includes(n)) { scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); return; }
+  saveY();
+  history.pushState({ y: 0 }, '', urlFor(n));
+  route('push');
+}
+document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); const m = document.getElementById('main'); m.focus(); m.scrollIntoView(); });
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const n = a.getAttribute('href').slice(1);
+  if (!isRoute(n)) return;
+  e.preventDefault(); go(n);
+});
+function route(how) {
+  if (document.startViewTransition && routed && !calm()) { routed = true; return document.startViewTransition(() => doRoute(how)); }
+  routed = true; doRoute(how);
+}
+let routed = false;
+function doRoute(how) {
+  const name = curName();
+  const v = videos.find(x => x.key === name);
+  const inTools = TOOLS.includes(name);
+  const view = v ? 'lesson' : inTools ? 'resources' : (document.querySelector(`section.view[data-view="${name}"]`) ? name : 'home');
+  document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.dataset.view === view));
+  document.querySelectorAll('#nav a').forEach(a => {
+    const on = a.getAttribute('href') === '#' + (v ? 'videos' : view);
+    on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  if (v) { tab = sessionStorage.getItem('themis-tab:' + v.key) || 'guide'; renderLesson(v); }
+  const t = TITLES[name] || TITLES[view];
+  document.title = t ? t + ' | Themis' : 'Themis | AP Lang essay breakdowns';
+  // where to land: back/forward and reload go back to where you were, a new click starts at the top (or at the tool)
+  const saved = how === 'push' ? null : (history.state && typeof history.state.y === 'number' ? history.state.y : Number(sessionStorage.getItem('themis-y:' + name)));
+  if (how !== 'push' && saved > 0) requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, saved)));
+  else if (inTools) document.getElementById(name).scrollIntoView();
+  else scrollTo(0, 0);
+  if (view === 'rubrics') requestAnimationFrame(moveInd);
+  const cur = document.querySelector('#nav a[aria-current]'), nv = document.getElementById('nav');
+  if (cur && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = cur.offsetLeft - nv.clientWidth / 2 + cur.offsetWidth / 2;
+  navEnd();
+  if (typeof noteLast === 'function') noteLast();
+}
+const TITLES = { notfound: 'Page not found', home: '', videos: 'Videos', resources: 'Study tools', rubrics: 'Rubrics', about: 'About', contact: 'Contact', q3: 'Q3 argument essay', q2: 'Q2 rhetorical analysis', quiz: 'Name that choice quiz', outline: 'Q3 outline builder', timer: 'Exam timer', glossary: 'Glossary', thesis: 'Thesis checker', prompts: 'Practice prompts', reading: 'Reading list', drill: 'Drill one part' };
+function navEnd() { const nv = document.getElementById('nav'); nv.classList.toggle('end', nv.scrollLeft + nv.clientWidth >= nv.scrollWidth - 4); }
+document.getElementById('nav').addEventListener('scroll', navEnd, { passive: true });
+addEventListener('resize', navEnd);
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tab = b.dataset.tab; try { sessionStorage.setItem('themis-tab:' + curName(), tab); } catch (e) {} renderPanel();
+});
+
+/* confetti for finishing a lesson */
+const burst = el => {
+  if (calm()) return;
+  const r = el.getBoundingClientRect(), cols = ['#D9B44A', '#16233F', '#2E6B3C', '#E5484D', '#2B559A'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span'), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+    s.className = 'confetti';
+    s.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${cols[i % 5]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 20}px;--r:${Math.random() * 540}deg;animation-delay:${Math.random() * 60}ms`;
+    document.body.append(s);
+    setTimeout(() => s.remove(), 1100);
+  }
+};
+$('#watched').addEventListener('change', e => {
+  seen[cur.key] = e.target.checked; save(); if (e.target.checked) burst(e.target); renderLesson(cur); drawProg();
+});
+
+/* saved stuff, all in this browser only */
+const store = {
+  get: k => { try { return localStorage.getItem('themis-' + k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem('themis-' + k, v); } catch (e) {} }
+};
+const calm = () => document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* display settings */
+{
+  const root = document.documentElement;
+  const apply = () => {
+    const t = store.get('theme') || 'auto', x = store.get('text') || 'md', m = store.get('motion') || 'full';
+    if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
+    root.dataset.text = x; root.dataset.motion = m;
+    document.querySelectorAll('#settings input').forEach(i => { i.checked = ({'st-theme': t, 'st-text': x, 'st-motion': m})[i.name] === i.value; });
+    document.dispatchEvent(new Event('themis:resize'));
+  };
+  $('#settings').addEventListener('change', e => { store.set(e.target.name.slice(3), e.target.value); apply(); });
+  apply();
+}
+
+/* progress */
+function drawProg() {
+  const watched = videos.filter(v => seen[v.key]).length, best = store.get('quizBest'), drills = +(store.get('drills') || 0);
+  $('#prog').innerHTML = `<p class="label">Your progress</p><p><b>${watched}</b> of ${videos.length} videos watched</p><p>${best === null ? 'No quiz score yet' : `<b>${best}/7</b> best quiz score`}</p><p><b>${drills}</b> ${drills === 1 ? 'drill' : 'drills'} done</p><button class="linkish" id="progReset" type="button">Reset my progress</button>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.id !== 'progReset') return;
+  if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to reset'; return; }
+  ['quizBest', 'drills', 'watched', 'checks'].forEach(k => { try { localStorage.removeItem('themis-' + k); } catch (x) {} });
+  Object.keys(seen).forEach(k => delete seen[k]);
+  if (typeof rubricChecks === 'object') { Object.keys(rubricChecks).forEach(k => delete rubricChecks[k]); renderRubric(); }
+  if (cur) renderLesson(cur);
+  drawProg();
+});
+
+/* drills built from the two videos */
+{
+  const P3 = [
+    {claim: 'Never be limited by other people\'s limited imaginations.', side: 'agree', thesis: 'Other people\'s low expectations only hold you back if you believe them.', ev: 'Virginia Woolf, A Room of One\'s Own', model: 'Woolf shows that women were kept from writing because nobody imagined they could, not because they lacked talent. If they had listened to those limits, the work would never exist. That proves the claim: other people\'s small expectations are a ceiling only if you accept them.', counter: 'While ignoring everyone can work, it can also go badly. Kanye tuning out every critic shows where confidence turns into not listening at all. So the better version is: ignore people\'s limits, not their feedback.'},
+    {claim: 'Striving for perfection does more harm than good.', side: 'agree', thesis: 'Striving for perfection is harmful.', ev: 'Looksmaxxing', model: 'Looksmaxxing turns normal self-improvement into a checklist nobody can finish. Every flaw becomes a problem to fix, so the person never feels done. That is the harm of chasing perfection: the goal keeps moving, and confidence goes down instead of up.', counter: 'While perfectionism hurts most people, a surgeon or a pilot needs close to zero mistakes. Where errors cost lives, high standards are the job. So perfection is harmful as a personal goal, not as a safety standard.'},
+    {claim: 'Fitting in matters more than standing out.', side: 'disagree', thesis: 'Fitting in costs more than it gives, because what you trade for it is yourself.', ev: 'Mean Girls', model: 'Cady gets into the Plastics by copying them, and she loses her friends and herself in the process. Fitting in costs her the things that made her worth knowing. That shows fitting in is not worth more than standing out, because what you trade for it is you.', counter: 'While standing out is usually worth it, a new kid in a new country may need to fit in first just to get by. Belonging can be a step toward standing out, not the opposite of it.'},
+    {claim: 'Comfort is the enemy of growth.', side: 'agree', thesis: 'People rarely grow until staying comfortable stops being an option.', ev: 'The Odyssey', model: 'Odysseus is offered an easy life twice, on Calypso\'s island and with the Lotus-eaters, and taking either would mean never getting home. Growth only happens when he leaves the comfortable place. That shows comfort can trap you in place.', counter: 'While too much comfort stalls you, people also need rest to grow at all. Burnout is what happens with zero comfort. So the real enemy is staying comfortable forever, not being comfortable sometimes.'}
+  ];
+  const PARTS = {
+    q3: [['thesis', 'Thesis'], ['evidence', 'Evidence'], ['commentary', 'Commentary'], ['counter', 'Counterargument']],
+    q2: [['formula', 'Full formula'], ['device', 'Device'], ['effect', 'Effect and purpose']]
+  };
+  let q = 'q3', part = 'thesis', mode = 'warm', item = null, tick = null;
+  const pickPart = () => {
+    if (!PARTS[q].some(p => p[0] === part)) part = PARTS[q][0][0];
+    $('#dParts').innerHTML = PARTS[q].map(p => `<label><input type="radio" name="d-part" value="${p[0]}" ${p[0] === part ? 'checked' : ''}><span>${p[1]}</span></label>`).join('');
+  };
+  const rand = a => a[Math.floor(Math.random() * a.length)];
+  const field = (id, label, ph) => `<label class="dl" for="${id}">${label}</label><textarea id="${id}" placeholder="${esc(ph || '')}"></textarea>`;
+  const draw = () => {
+    clearInterval(tick); tick = null;
+    const warm = mode === 'warm';
+    let html = '';
+    if (q === 'q3') {
+      item = rand(P3);
+      html += `<p class="label">The prompt</p><p class="prompt" style="margin-top:6px">“${esc(item.claim)}” How far is this true?</p>`;
+      if (part === 'thesis') {
+        html += (warm ? `<p class="hint">Pick a side and say it in one sentence. Skip the roadmap.</p>` : '') + field('dA', 'Your thesis', 'One sentence. Take a side.');
+      } else if (part === 'evidence') {
+        html += (warm ? `<div class="hint"><p>Stuck? Ask yourself:</p><div class="qs">${sixQs.map(x => `<p>${esc(x)}</p>`).join('')}</div></div>` : '') + field('dA', 'Your evidence (one or two specific examples)', 'A book, movie, event, anything you actually know');
+      } else if (part === 'commentary') {
+        html += `<p class="label" style="margin-top:14px">Your side: ${item.side === 'agree' ? 'I agree' : 'I disagree'} · Your evidence: ${esc(item.ev)}</p>` + (warm ? `<p class="hint">Say what happens in the example, then say exactly why that proves your side. End by connecting it back to the prompt.</p>` : '') + field('dA', 'Your commentary', 'How does this example prove your thesis?');
+      } else {
+        html += `<p class="label" style="margin-top:14px">Your side: ${item.side === 'agree' ? 'I agree' : 'I disagree'}</p>` + (warm ? `<p class="hint">Go to the extreme. Where does your side break? Start with "While this may be true..." and end on the more careful version of your claim.</p>` : '') + field('dA', 'Your counterargument paragraph idea', 'While this may be true...');
+      }
+    } else {
+      item = rand(choices);
+      html += `<p class="label">The line</p><p class="prompt" style="margin-top:6px">“${esc(item[3])}”</p><p class="src">${esc(item[4])}</p>`;
+      if (part === 'formula') {
+        html += warm ? field('dA', 'Device: what is the speaker doing?') + field('dB', 'Effect: what does it do to the audience right then?') + field('dC', 'Purpose: how does that help the bigger goal?') : field('dA', 'Your analysis sentence or two', 'Device, effect, purpose');
+      } else if (part === 'device') {
+        html += (warm ? `<p class="hint">Use the umbrella word if you don't know the fancy one.</p>` : '') + `<div class="opts" id="dOpts">${choices.map(c => `<button class="btn" type="button" data-n="${esc(c[0])}">${esc(c[0])}</button>`).join('')}</div>`;
+      } else {
+        html += `<p class="label" style="margin-top:14px">The choice: ${esc(item[0])}</p>` + (warm ? `<p class="hint">If your sentence could describe any speech ever written, it is too vague.</p>` : '') + field('dA', 'Effect and purpose', 'It makes the audience... so that...');
+      }
+    }
+    html += `<div class="row">${part === 'device' && q === 'q2' ? '' : '<button class="btn solid" type="button" id="dShow">Show my take</button>'}<button class="btn" type="button" id="dNew">New one</button>${mode === 'exam' ? '<span class="dclock" id="dClock" aria-live="off">5:00</span>' : ''}</div><div class="dans" id="dAns" hidden></div>`;
+    $('#dCard').innerHTML = html;
+    if (mode === 'exam') {
+      let left = 300; const t0 = Date.now();
+      tick = setInterval(() => { left = 300 - Math.floor((Date.now() - t0) / 1000); const c = $('#dClock'); if (!c) { clearInterval(tick); return; } c.textContent = left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Time'; if (left <= 0) { clearInterval(tick); c.classList.add('over'); } }, 500);
+    }
+  };
+  const answer = () => {
+    let a = '';
+    if (q === 'q3') {
+      if (part === 'thesis') a = `<p><b>Mine (${item.side === 'agree' ? 'agreeing' : 'disagreeing'}):</b> “${esc(item.thesis)}” Picking a side in your own words is the point, not sounding fancy.</p>`;
+      else if (part === 'evidence') a = `<p><b>One that works:</b> ${esc(item.ev)}. Pick the thing you could talk about for a whole paragraph. One good example beats three you half know.</p>`;
+      else if (part === 'commentary') a = `<p><b>How I'd explain it:</b> ${esc(item.model)}</p>`;
+      else a = `<p><b>How I'd do it:</b> ${esc(item.counter)}</p>`;
+      const v = ($('#dA')?.value || '').trim();
+      if (part === 'thesis' && v) { $('#tc-text').value = v; checkThesis(); a += `<p class="muted">Your thesis is also in the thesis checker below.</p>`; }
+    } else {
+      a = `<p><b>${esc(item[0])}.</b> ${esc(item[5])}</p>`;
+    }
+    $('#dAns').innerHTML = a + `<button class="linkish" type="button" id="dDone">I got it, count this one</button>`;
+    $('#dAns').hidden = false;
+  };
+  $('#drill').addEventListener('change', e => {
+    if (e.target.name === 'd-q') { q = e.target.value; pickPart(); }
+    else if (e.target.name === 'd-part') part = e.target.value;
+    else if (e.target.name === 'd-mode') mode = e.target.value;
+    else return;
+    draw();
+  });
+  $('#drill').addEventListener('click', e => {
+    const id = e.target.id;
+    if (id === 'dShow') answer();
+    else if (id === 'dNew') draw();
+    else if (id === 'dDone') { store.set('drills', +(store.get('drills') || 0) + 1); e.target.replaceWith(Object.assign(document.createElement('p'), {className: 'muted', textContent: 'Counted. Nice.'})); burst($('#dAns')); drawProg(); }
+    const b = e.target.closest('#dOpts button');
+    if (b && !b.disabled) {
+      const ok = b.dataset.n === item[0];
+      $('#dOpts').querySelectorAll('button').forEach(x => { if (x.dataset.n === item[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); x.disabled = true; });
+      if (ok) burst(b);
+      answer();
+    }
+  });
+  pickPart(); draw();
+}
+
+/* quiz */
+{
+  let order = [], qi = 0, score = 0, missed = [], level = 7;
+  const names = choices.map(c => c[0]);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const start = (only) => { order = shuffle(only ? only.slice() : names.map((_, i) => i)); qi = 0; score = 0; missed = []; ask(); };
+  const ask = () => {
+    const c = choices[order[qi]];
+    $('#qNum').textContent = `${qi + 1} of ${order.length} · ${score} right so far`;
+    $('#qText').innerHTML = `“${esc(c[3])}” <span class="src" style="display:block;font-style:normal">${esc(c[4])}</span>`;
+    const opts = level >= 7 ? names : shuffle([c[0], ...shuffle(names.filter(n => n !== c[0])).slice(0, level - 1)]);
+    $('#qOpts').innerHTML = opts.map(n => `<button class="btn" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+    $('#qFb').textContent = ''; $('#qNext').hidden = true; $('#qAgain').hidden = true; $('#qMissed').hidden = true;
+    delete $('#qOpts').dataset.done;
+  };
+  $('#qOpts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || $('#qOpts').dataset.done === String(qi)) return;
+    const c = choices[order[qi]], ok = b.dataset.n === c[0];
+    $('#qOpts').dataset.done = String(qi);
+    if (ok) score++; else missed.push(order[qi]);
+    $('#qNum').textContent = `${qi + 1} of ${order.length} · ${score} right so far`;
+    $('#qOpts').querySelectorAll('button').forEach(x => { if (x.dataset.n === c[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); x.disabled = true; });
+    $('#qFb').textContent = (ok ? 'Yep. ' : `Not quite, it's ${c[0].toLowerCase()}. `) + c[5];
+    if (ok) burst(b);
+    const last = qi === order.length - 1;
+    $('#qNext').hidden = last; $('#qAgain').hidden = !last; $('#qMissed').hidden = !last || !missed.length;
+    if (last) {
+      $('#qNum').textContent = `Done: ${score} of ${order.length}` + (score === order.length ? '. Perfect, go take the real thing.' : '');
+      if (order.length === 7) { const best = +(store.get('quizBest') || 0); if (score > best) store.set('quizBest', score); drawProg(); }
+    }
+  });
+  $('#qNext').addEventListener('click', () => { qi++; ask(); });
+  $('#qAgain').addEventListener('click', () => start());
+  $('#qMissed').addEventListener('click', () => start(missed));
+  $('#qLevel').addEventListener('change', e => { level = +e.target.value; start(); });
+  start();
+}
+
+/* outline builder */
+{
+  const ids = ['ob-claim', 'ob-ev1', 'ob-ev2', 'ob-counter'];
+  const val = id => document.getElementById(id).value.trim();
+  const build = () => {
+    const claim = val('ob-claim'), side = $('#ob-for').checked ? 'for' : $('#ob-against').checked ? 'against' : '';
+    const ev = [val('ob-ev1'), val('ob-ev2')].filter(Boolean), counter = val('ob-counter');
+    if (!claim && !ev.length && !counter) return 'Your outline shows up here as you type.';
+    const thesis = !claim ? '(type the claim first)' : side === 'against' ? `This claim is wrong: ${claim}` : side === 'for' ? `This claim is right: ${claim}` : `(pick a side) ${claim}`;
+    return [`Thesis: ${thesis}`, ...ev.map((x, i) => `Body ${i + 1}: ${x}\n   Commentary: how does this prove my thesis?`), counter ? `Counterargument (instead of a conclusion): ${counter}\n   "While this may be true..." then land on the more nuanced version.` : 'Counterargument: find the extreme case where your side breaks.'].join('\n\n');
+  };
+  const show = () => { $('#obOut').textContent = build(); };
+  document.querySelector('.ob').addEventListener('input', show);
+  $('#obCopy').addEventListener('click', () => {
+    navigator.clipboard.writeText(build()).then(() => { $('#obCopy').textContent = 'Copied'; setTimeout(() => $('#obCopy').textContent = 'Copy my outline', 1500); })
+      .catch(() => { const r = document.createRange(); r.selectNodeContents($('#obOut')); getSelection().removeAllRanges(); getSelection().addRange(r); $('#obCopy').textContent = 'Selected. Press Ctrl+C or Cmd+C'; });
+  });
+  $('#obClear').addEventListener('click', () => { ids.forEach(id => document.getElementById(id).value = ''); $('#ob-for').checked = $('#ob-against').checked = false; show(); });
+  addEventListener('load', show); show();
+}
+
+/* exam timer */
+{
+  const parts = [['reading period', 15], ['Q1: synthesis', 40], ['Q2: rhetorical analysis', 40], ['Q3: argument', 40]];
+  $('#segs').innerHTML = parts.map(() => '<div><i></i></div>').join('');
+  let p = 0, left = parts[0][1] * 60, run = null, last = 0;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const draw = () => {
+    $('#clock').textContent = fmt(Math.max(0, left));
+    $('#phase').textContent = p < parts.length ? parts[p][0] : 'pencils down';
+    document.querySelectorAll('#segs i').forEach((el, i) => el.style.transform = `scaleX(${i < p ? 1 : i > p ? 0 : 1 - left / (parts[i][1] * 60)})`);
+  };
+  const next = (carry = 0) => { p++; if (p >= parts.length) { stop(); left = 0; } else left = parts[p][1] * 60 + carry; draw(); };
+  const tick = () => { const now = Date.now(); left -= (now - last) / 1000; last = now; while (run && left <= 0) next(left); draw(); };
+  const stop = () => { clearInterval(run); run = null; $('#tGo').textContent = p >= parts.length ? 'Done' : 'Start'; };
+  $('#tGo').addEventListener('click', () => {
+    if (p >= parts.length) return;
+    if (run) { stop(); $('#tGo').textContent = 'Keep going'; return; }
+    last = Date.now(); run = setInterval(tick, 250); $('#tGo').textContent = 'Pause';
+  });
+  $('#tSkip').addEventListener('click', () => { if (p < parts.length) { next(); if (run) last = Date.now(); } });
+  $('#tReset').addEventListener('click', () => { stop(); p = 0; left = parts[0][1] * 60; $('#tGo').textContent = 'Start'; draw(); });
+  draw();
+}
+
+
+/* rubrics */
+const RUBRIC = {
+ q1:{name:'Q1: synthesis', a:'Take a position on the topic you can actually defend. Listing pros and cons, restating the prompt or saying something obviously true doesn\'t count. Your thesis can run a couple of sentences.',
+  b:[['0','Repeats the thesis or the prompt, or cites fewer than two sources.'],['1','Cites at least two sources but mostly summarizes them.'],['2','Cites at least three sources and explains some of them, but the line of reasoning is missing or shaky.'],['3','Specific evidence from at least three sources backs every claim, and some of it is explained.'],['4','Same as a 3, but you explain how the evidence supports your reasoning every time. Grammar that gets in the way of meaning can cost you this one.']],
+  c:['Explore the tensions between the sources, consistently.','Put your argument in a bigger context, or say where it stops working.','Make rhetorical choices that keep strengthening your argument.','Keep a vivid, persuasive style all the way through.'],
+  cnope:'A quick "some people disagree" or a big sweeping statement doesn\'t earn it.',
+  check:['My thesis picks a side (not pros and cons).','I cite at least three of the sources.','Every body paragraph uses specific details from a source.','After each source, I explain how it supports my reasoning.','My sources talk to each other, or I connect them to something bigger.','Nothing in my grammar makes it hard to follow.']},
+ q2:{name:'Q2: rhetorical analysis', a:'A defensible thesis that analyzes the writer\'s rhetorical choices. Just restating the prompt, or summarizing what the passage says, doesn\'t count.',
+  b:[['0','Repeats the thesis or the prompt, or the evidence is off topic.'],['1','Mostly general evidence or summary, or names choices without explaining them.'],['2','Some specific evidence and some explanation, but the line of reasoning is missing or shaky.'],['3','Specific evidence for every claim, some of it explained, and at least one choice explained in terms of the writer\'s purpose.'],['4','Explains the evidence every time, and explains how multiple choices serve the writer\'s purpose. Grammar that gets in the way of meaning can cost you this one.']],
+  c:['Explain why the choices matter in the rhetorical situation (who, when, why).','Explain the purpose behind the passage\'s complexities or tensions.','Keep a vivid, persuasive style all the way through.'],
+  cnope:'Going choice by choice without showing how they work together doesn\'t earn it.',
+  check:['My thesis says what the writer does and why.','I quote specific lines, not general summary.','Every choice gets device, effect, purpose.','I explain at least two different choices.','I connect the choices to the audience and situation.','I show how the choices work together.']},
+ q3:{name:'Q3: argument', a:'A clear position on how far the claim is true. Restating the prompt, being vague, or saying something obvious doesn\'t count. ("Striving for perfection is harmful." Done.)',
+  b:[['0','Repeats the thesis or the prompt, or the evidence is off topic.'],['1','Mostly general evidence, little explanation.'],['2','Some specific evidence and some explanation, but the line of reasoning is missing or shaky.'],['3','Specific evidence for every claim, and some of it explained.'],['4','Same as a 3, but you explain how the evidence supports your reasoning every time. Grammar that gets in the way of meaning can cost you this one.']],
+  c:['Explore the complexities or tensions in your argument, consistently (my counterargument paragraph).','Put your argument in a bigger context, or say where it stops working.','Make rhetorical choices that keep strengthening your argument.','Keep a vivid, persuasive style all the way through.'],
+  cnope:'A one-line nod to the other side doesn\'t earn it.',
+  check:['My thesis picks a side.','I have one or two specific examples I really know.','After each example, I connect it back to my thesis.','I end with a counterargument instead of a plain conclusion.','My commentary mentions the bigger picture or the limits.','Nothing in my grammar makes it hard to follow.']}
+};
+let rq = 'q3';
+let rubricChecks = {};
+try { rubricChecks = JSON.parse(localStorage.getItem('themis-checks') || '{}'); } catch (e) {}
+const pick = (name, max) => `<div class="pick" role="radiogroup" aria-label="${name === 'sa' ? 'Row A' : name === 'sb' ? 'Row B' : 'Row C'} score">${Array.from({length: max + 1}, (_, i) => `<label><input type="radio" name="${name}" value="${i}" aria-label="${i}"><span>${i}</span></label>`).join('')}</div>`;
+function renderRubric() {
+  const r = RUBRIC[rq];
+  document.querySelectorAll('#qtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.q === rq));
+  moveInd();
+  $('#rubricPanel').innerHTML = `
+   <div class="rrow"><p class="tag c-green">A</p><div><h3>Thesis · 1 point</h3><p>${esc(r.a)}</p></div></div>
+   <div class="rrow"><p class="tag c-blue">B</p><div><h3>Evidence and commentary · 4 points</h3>${r.b.map(l => `<div class="lv"><b>${l[0]}</b><span>${esc(l[1])}</span></div>`).join('')}</div></div>
+   <div class="rrow"><p class="tag c-purple">C</p><div><h3>Sophistication · 1 point</h3><p>Do any one of these:</p><ul>${r.c.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="nope">${esc(r.cnope)}</p></div></div>
+   <div class="scorer">
+     <div><h3>Score a practice essay</h3><p class="muted" style="margin-top:6px">Be honest. Pick what your essay actually earns.</p>
+       <p class="label" style="margin-top:18px">Row A</p>${pick('sa', 1)}<p class="label">Row B</p>${pick('sb', 4)}<p class="label">Row C</p>${pick('sc', 1)}</div>
+     <div><p class="total" id="tot">0<small> / 6</small></p><div class="meter"><i id="meter"></i></div>
+       <h3 style="margin-top:28px">Before you hand it in</h3><ul class="cl">${r.check.map((c, i) => `<li><label><input type="checkbox" data-k="${rq}-${i}" ${rubricChecks[rq + '-' + i] ? 'checked' : ''}><span>${esc(c)}</span></label></li>`).join('')}</ul></div>
+   </div>`;
+}
+function moveInd() {
+  const b = document.querySelector(`#qtabs button[data-q="${rq}"]`), ind = document.querySelector('#qtabs .ind');
+  if (!b || !b.offsetWidth) return;
+  ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`;
+}
+$('#qtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; rq = b.dataset.q; renderRubric(); });
+$('#rubricPanel').addEventListener('change', e => {
+  if (e.target.type === 'checkbox') { rubricChecks[e.target.dataset.k] = e.target.checked; try { localStorage.setItem('themis-checks', JSON.stringify(rubricChecks)); } catch (x) {} return; }
+  const v = n => +(document.querySelector(`#rubricPanel input[name="${n}"]:checked`)?.value || 0);
+  const t = v('sa') + v('sb') + v('sc');
+  $('#tot').innerHTML = `${t}<small> / 6</small>`;
+  $('#meter').style.transform = `scaleX(${t / 6})`;
+  if (t === 6) burst($('#tot'));
+});
+addEventListener('resize', moveInd);
+renderRubric();
+
+
+/* reading list */
+let READ_LIST = [];
+const FACES = {'F. Scott Fitzgerald':'fitzgerald','Mary Shelley':'shelley','William Shakespeare':'shakespeare','Homer':'homer','Fyodor Dostoevsky':'dostoevsky','Frederick Douglass':'douglass','Martin Luther King Jr.':'king','Henry David Thoreau':'thoreau','Ralph Waldo Emerson':'emerson','Jonathan Swift':'swift','Mary Wollstonecraft':'wollstonecraft','Virginia Woolf':'woolf','Abraham Lincoln':'lincoln'};
+{
+  const R = READ_LIST = [
+   ['The Great Gatsby','F. Scott Fitzgerald','novel',['ambition','memory and the past'],'Chasing the past and the American Dream.'],
+   ['1984','George Orwell','novel',['power','truth and language','technology'],'Surveillance and a government that rewrites facts.'],
+   ['Animal Farm','George Orwell','novel',['power','freedom and justice'],'A revolution that turns into the thing it replaced.'],
+   ['Frankenstein','Mary Shelley','novel',['technology','ambition'],'Making something and refusing to own what happens next.'],
+   ['Things Fall Apart','Chinua Achebe','novel',['tradition and change','identity'],'A man and a village coming apart under colonial rule.'],
+   ['The Crucible','Arthur Miller','play',['truth and language','conformity'],'A witch hunt where lying keeps you alive.'],
+   ['Macbeth','William Shakespeare','play',['ambition','power','morality and guilt'],'Ambition with nothing to stop it.'],
+   ['Night','Elie Wiesel','memoir',['memory and the past','identity'],'Surviving the camps, and what survival costs.'],
+   ['The Odyssey','Homer','epic',['perseverance','identity'],'Ten years of trying to get home.'],
+   ['Crime and Punishment','Fyodor Dostoevsky','novel',['morality and guilt','ambition'],'Deciding you are above the rules, then paying for it.'],
+   ['Narrative of the Life of Frederick Douglass','Frederick Douglass','memoir',['education','freedom and justice','power'],'Reading as the road to freedom.'],
+   ['Letter from Birmingham Jail','Martin Luther King Jr.','letter',['freedom and justice','perseverance'],'Why "wait" usually means never. A Q2 favorite.'],
+   ['Civil Disobedience','Henry David Thoreau','essay',['freedom and justice','conformity'],'When breaking a law is the right call.'],
+   ['Self-Reliance','Ralph Waldo Emerson','essay',['conformity','identity'],'Trust yourself over the crowd.'],
+   ['A Modest Proposal','Jonathan Swift','essay',['power','truth and language'],'Satire so straight-faced it still shocks people. Great for Q2 tone.'],
+   ['Politics and the English Language','George Orwell','essay',['truth and language','power'],'How vague writing hides bad ideas.'],
+   ['A Vindication of the Rights of Woman','Mary Wollstonecraft','essay',['education','freedom and justice'],'Girls only seem less rational because nobody educates them.'],
+   ['A Room of One\'s Own','Virginia Woolf','essay',['education','power'],'Money and space decide who gets to create.'],
+   ['Notes of a Native Son','James Baldwin','essay',['identity','freedom and justice'],'Grief, rage and growing up Black in America.'],
+   ['On Keeping a Notebook','Joan Didion','essay',['memory and the past','identity'],'Why we write down what we do.'],
+   ['Gettysburg Address','Abraham Lincoln','speech',['freedom and justice','memory and the past'],'272 words that redefine a war.'],
+   ['Inaugural Address, 1961','John F. Kennedy','speech',['perseverance','power'],'Ask not. The chiasmus everyone knows.'],
+   ['This Is Water','David Foster Wallace','speech',['education','conformity'],'The obvious stuff is the hardest to see.'],
+   ['The Allegory of the Cave','Plato','philosophy',['education','truth and language'],'People who prefer shadows to the real thing.']
+  ];
+  const themes = ['all', ...[...new Set(R.flatMap(r => r[3]))].sort()];
+  let on = 'all';
+  const drawChips = () => { $('#rlChips').innerHTML = themes.map(t => `<button type="button" data-t="${esc(t)}" aria-pressed="${t === on}">${t === 'all' ? 'Everything' : esc(t)}</button>`).join(''); };
+  const drawList = () => {
+    const rows = R.filter(r => on === 'all' || r[3].includes(on));
+    $('#rlList').innerHTML = rows.map((r, i) => `<li style="animation-delay:${Math.min(i, 10) * 30}ms">${FACES[r[1]] ? `<span class="face"><img src="/img/${FACES[r[1]]}.jpg" alt="" loading="lazy" width="58" height="68"></span>` : ''}<p class="t">${esc(r[0])}</p><p class="a">${esc(r[1])} · ${esc(r[2])}</p><p>${esc(r[4])}</p><p class="tags">${r[3].map(esc).join(' · ')}</p></li>`).join('');
+  };
+  $('#rlChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; on = b.dataset.t; drawChips(); drawList(); });
+  drawChips(); drawList();
+}
+
+/* glossary */
+const GLOSS = [
+ ['Anaphora','Repetition','Repeating the same words at the start of lines or sentences.'],
+ ['Epistrophe','Repetition','Repeating the same words at the end of lines or sentences.'],
+ ['Parallelism','Repetition','Repeating the same sentence structure.'],
+ ['Alliteration','Repetition','Repeating the same starting sound in nearby words.'],
+ ['Juxtaposition','Contrast','Putting two things side by side so you compare them.'],
+ ['Antithesis','Contrast','Opposite ideas set in a matching structure.'],
+ ['Oxymoron','Contrast','Two contradictory words jammed together, like "deafening silence."'],
+ ['Paradox','Contrast','A statement that sounds contradictory but turns out to be true.'],
+ ['Chiasmus','Contrast','The second half of a sentence flips the first ("Ask not what your country...").'],
+ ['Metaphor','Figurative language','Saying one thing is another to make a point.'],
+ ['Simile','Figurative language','A comparison using "like" or "as."'],
+ ['Personification','Figurative language','Giving human traits to something that isn\'t human.'],
+ ['Hyperbole','Figurative language','Exaggerating on purpose.'],
+ ['Imagery','Figurative language','Language that makes you see, hear or feel something.'],
+ ['Anecdote','Story','A short story used to make a point. Ask why it comes before the argument.'],
+ ['Tone shift','Tone','Where the speaker\'s attitude changes. Point to the exact pivot.'],
+ ['Sentence length','Sentence structure','Long sentences pile up and wear you out. Short ones hit.'],
+ ['Rhetorical question','Sentence structure','A question asked for effect, not for an answer.'],
+ ['Dash','Punctuation','Breaks into a sentence to point at something, like an arrow.'],
+ ['Colon','Punctuation','Sets up what comes next, like a reveal.'],
+ ['Exigence','Rhetorical situation','The problem or moment that made the writer speak up.'],
+ ['Audience','Rhetorical situation','Who the writer is trying to reach.'],
+ ['Purpose','Rhetorical situation','What the writer wants the audience to think or do.'],
+ ['Context','Rhetorical situation','When and where it was written, and what was going on.'],
+ ['Line of reasoning','Rubric','The logic that connects your claims back to your thesis.'],
+ ['Commentary','Rubric','Your explanation of how the evidence proves your point.'],
+ ['Sophistication','Rubric','Row C. Nuance, bigger context, or a consistently strong style.'],
+ ['Defensible thesis','Rubric','A position someone could reasonably argue against.']
+];
+const drawGloss = () => {
+  const q = $('#gl-q').value.trim().toLowerCase();
+  const rows = GLOSS.filter(g => !q || g.join(' ').toLowerCase().includes(q));
+  $('#glList').innerHTML = rows.length ? rows.map((g, i) => `<div style="animation-delay:${Math.min(i, 12) * 25}ms"><p class="u">${esc(g[1])}</p><p class="t">${esc(g[0])}</p><p class="muted">${esc(g[2])}</p></div>`).join('') : '<p class="muted" style="padding-top:14px">Nothing matches. Try the umbrella word instead.</p>';
+};
+$('#gl-q').addEventListener('input', drawGloss); drawGloss();
+addEventListener('claude:export', e => e.detail?.setRows?.('#glList', GLOSS.map(g => ({Term: g[0], Umbrella: g[1], Meaning: g[2]}))));
+
+/* thesis checker */
+const checkThesis = () => {
+  const t = $('#tc-text').value.trim(), q = document.querySelector('input[name="tc-q"]:checked')?.value || 'q3';
+  if (!t) { $('#tcOut').innerHTML = '<li class="ok"><b>·</b><span class="muted">Your checks show up here.</span></li>'; return; }
+  const words = t.split(/\s+/).length, out = [];
+  const add = (ok, msg) => out.push(`<li class="${ok ? 'ok' : 'warn'}"><b>${ok ? '✓' : '!'}</b><span>${msg}</span></li>`);
+  const hedge = /\b(both sides|pros and cons|advantages and disadvantages|there are many (reasons|ways|factors)|it depends|good and bad)\b/i.test(t);
+  add(!hedge, hedge ? 'Sounds like you\'re weighing both sides without picking one. Pick one.' : 'No fence-sitting phrases.');
+  add(words >= 8 && words <= 60, words < 8 ? 'Pretty short. Make sure it says what you believe and why.' : words > 60 ? 'Long. A thesis can be two sentences, but try trimming.' : `${words} words. Good length.`);
+  add(!/\?\s*$/.test(t), /\?\s*$/.test(t) ? 'It\'s a question. A thesis answers, it doesn\'t ask.' : 'It\'s a statement, not a question.');
+  if (q === 'q2') {
+    const choice = /\b(uses?|using|through|employs?|repetition|repeat|contrast|anecdote|story|metaphor|tone|imagery|juxtapos|diction|structure|punctuation|figurative|appeal|question)/i.test(t);
+    const purpose = /\b(to (show|convince|persuade|urge|encourage|argue|inspire|warn|prove|call)|in order to|so that)\b/i.test(t);
+    add(choice, choice ? 'Mentions what the writer does (the choices).' : 'Name what the writer does, like repetition or a story.');
+    add(purpose, purpose ? 'Says why (the purpose).' : 'Add why, like "to convince the graduates that..."');
+    const vague = t.match(/\b(effective(ly)?|powerful|strong|impactful|engag(es|ing) the (reader|audience))\b/i);
+    if (vague) add(false, `"${esc(vague[0])}" could describe any speech ever written. Say what it actually does to the audience.`);
+  } else {
+    const side = !hedge && !/\?\s*$/.test(t) && words >= 5;
+    add(side, side ? 'Reads like a claim someone could argue with.' : 'Make it a claim, something someone could disagree with.');
+    if (q === 'q1') add(true, 'Remember you\'ll need at least three sources to back it up.');
+  }
+  $('#tcOut').innerHTML = out.join('');
+};
+document.getElementById('thesis').addEventListener('input', checkThesis);
+document.getElementById('thesis').addEventListener('change', checkThesis);
+checkThesis();
+
+/* practice prompts (written for practice, not real exam prompts) */
+{
+  const P = ['Comfort is the enemy of growth.','It is better to be respected than to be liked.','Failure teaches more than success.','Rules exist to be questioned.','Technology has made people lonelier, not more connected.','Curiosity matters more than intelligence.','Tradition holds a community together.','The loudest voice is rarely the wisest one.','Ambition is more often a burden than a gift.','You learn more from people you disagree with.','Being busy is not the same as being productive.','Every generation underestimates the next one.'];
+  let last = -1;
+  const next = () => {
+    let i; do { i = Math.floor(Math.random() * P.length); } while (i === last); last = i;
+    const el = $('#prText'); el.classList.add('swap');
+    setTimeout(() => { el.textContent = `“${P[i]}” How far is this true?`; el.classList.remove('swap'); }, 200);
+  };
+  $('#prNew').addEventListener('click', next); next();
+}
+
+/* more motion: count-up, poster tilt */
+{
+  const b = document.querySelector('#count b');
+  if (b && /^\d+$/.test(b.textContent) && !calm()) {
+    const end = +b.textContent, t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 1100); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    b.textContent = '0'; requestAnimationFrame(step);
+  }
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.addEventListener('pointermove', e => {
+      const p = e.target.closest?.('.step .poster'); if (!p || calm()) return;
+      const r = p.getBoundingClientRect();
+      p.style.setProperty('--rx', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
+      p.style.setProperty('--ry', ((e.clientY - r.top) / r.height - .5) * -8 + 'deg');
+    });
+    document.addEventListener('pointerout', e => { const p = e.target.closest?.('.step .poster'); if (p && !p.contains(e.relatedTarget)) { p.style.removeProperty('--rx'); p.style.removeProperty('--ry'); } });
+  }
+}
+
+/* keep jump links clear of the sticky header */
+{
+  const hdr = document.querySelector('header');
+  const setH = () => document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 'px');
+  setH(); addEventListener('resize', setH); document.addEventListener('themis:resize', () => requestAnimationFrame(setH));
+}
+
+/* small touches */
+const brand = document.querySelector('.brand');
+const boop = () => { brand.classList.remove('boop'); void brand.offsetWidth; brand.classList.add('boop'); };
+brand.addEventListener('mouseenter', boop);
+brand.addEventListener('focus', boop);
+brand.addEventListener('animationend', e => { if (e.target.classList.contains('beam')) brand.classList.remove('boop'); });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .35});
+const watch = () => document.querySelectorAll('.notes .hand, .formula, .rubric').forEach(el => {
+  if (el.classList.contains('hand') && !el.classList.contains('write')) el.classList.add('write');
+  if (!el.classList.contains('in')) io.observe(el);
+});
+new MutationObserver(watch).observe(document.querySelector('main'), {childList: true, subtree: true});
+watch();
+console.log('%cThemis', 'font:900 28px Georgia;color:#16233F', '\nYou opened the console instead of studying. Go do a practice Q2.');
+
+/* pick up where you left off */
+const LAST_SKIP = ['home', 'notfound', 'about', 'contact'];
+function noteLast() { const n = curName(); if (!LAST_SKIP.includes(n)) store.set('last', n); drawResume(); }
+function drawResume() {
+  const n = store.get('last'), r = $('#resume'); if (!r) return;
+  if (!n || !isRoute(n) || LAST_SKIP.includes(n)) { r.hidden = true; return; }
+  r.hidden = false; r.setAttribute('href', '#' + n); $('#resumeT').textContent = TITLES[n] || n;
+}
+/* back to top */
+addEventListener('scroll', () => { $('#totop').hidden = scrollY < 900; }, { passive: true });
+$('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); $('#main').focus({ preventScroll: true }); });
+/* site search */
+{
+  const dlg = $('#srch'), q = $('#srchQ'), list = $('#srchList');
+  const idx = [];
+  const add = (kind, title, sub, to, extra) => idx.push({ kind, title, sub, to, extra, hay: (title + ' ' + sub + ' ' + (extra || '')).toLowerCase() });
+  [['videos', 'All videos', 'Every lesson in order'], ['resources', 'Study tools', 'Everything to practice with, in one place'], ['rubrics', 'Rubrics in plain English', 'What each point on Q1, Q2 and Q3 asks for'], ['about', 'About Themis', 'Who made this and why'], ['contact', 'Contact', 'YouTube, Instagram and email']].forEach(([to, t, d]) => add('Page', t, d, to));
+  [['drill', 'Drill one part of an essay', 'Thesis, evidence, commentary or counterargument, with or without a clock', 'practice exam mode'], ['quiz', 'Name that choice quiz', 'Match real speech lines to the seven choices', 'rhetorical devices'], ['thesis', 'Thesis checker', 'Catches fence-sitting and vague words', 'claim defensible'], ['outline', 'Q3 outline builder', 'Claim, side, evidence and the extreme case', 'plan argument'], ['prompts', 'Practice prompts', 'Q3-style claims to practice on', 'question'], ['timer', 'Exam timer', '15-minute reading period, then 40 minutes per essay', 'clock time'], ['glossary', 'Glossary', 'Every term from the Q2 video', 'terms vocab'], ['reading', 'Reading list', 'Books and speeches that work as evidence', 'books evidence']].forEach(([to, t, d, x]) => add('Tool', t, d, to, x));
+  videos.forEach(v => { add('Lesson', v.short, v.title, v.key, v.blurb); (v.chapters || []).forEach(([ts, c]) => add('Chapter', c, v.short + ' at ' + ts, v.key, 'chapters')); });
+  (typeof GLOSS !== 'undefined' ? GLOSS : []).forEach(([term, group, def]) => add('Term', term, def, 'glossary', group));
+  READ_LIST.forEach(r => add('Book', r[0], r[1] + ', ' + r[2], 'reading', r[3].join(' ')));
+  const mark = (t, w) => { let h = esc(t); w.forEach(x => { if (x) h = h.replace(new RegExp('(' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return h; };
+  let hits = [], sel = 0;
+  const draw = () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    hits = !words.length ? idx.filter(x => x.kind === 'Tool' || x.kind === 'Lesson').slice(0, 10)
+      : idx.map(x => ({ x, s: words.every(w => x.hay.includes(w)) ? words.reduce((a, w) => a + (x.title.toLowerCase().startsWith(w) ? 6 : x.title.toLowerCase().includes(w) ? 3 : 1), 0) : 0 })).filter(o => o.s).sort((a, b) => b.s - a.s).slice(0, 12).map(o => o.x);
+    sel = 0;
+    list.innerHTML = hits.length ? hits.map((x, i) => `<li><a href="#${x.to}" role="option" aria-selected="${i === sel}" data-i="${i}"><span class="k">${x.kind}</span><b>${mark(x.title, words)}</b><small>${mark(x.sub, words)}</small></a></li>`).join('')
+      : `<li class="none">Nothing matches "${esc(q.value)}". Try one word, like thesis or Woolf.</li>`;
+  };
+  const pick = i => {
+    const x = hits[i]; if (!x) return;
+    dlg.close();
+    if (x.kind === 'Chapter') sessionStorage.setItem('themis-tab:' + x.to, 'chapters');
+    go(x.to);
+    if (x.kind === 'Term') { const g = $('#gl-q'); g.value = x.title; g.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (x.kind === 'Book') { const b = [...document.querySelectorAll('#rlList li')].find(li => li.querySelector('.t')?.textContent === x.title); if (b) { b.scrollIntoView({ block: 'center' }); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 1600); } }
+  };
+  const open = () => { if (dlg.open) return; q.value = ''; draw(); dlg.showModal(); q.focus(); };
+  $('#srchBtn').addEventListener('click', open);
+  document.addEventListener('click', e => { if (e.target.closest('[data-open-search]')) open(); });
+  addEventListener('keydown', e => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); open(); }
+  });
+  q.addEventListener('input', draw);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % Math.max(hits.length, 1); list.querySelectorAll('a').forEach((a, i) => a.setAttribute('aria-selected', i === sel)); list.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest' }); }
+    if (e.key === 'Enter') { e.preventDefault(); pick(sel); }
+  });
+  list.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if (!a) return; e.preventDefault(); e.stopPropagation(); pick(+a.dataset.i); });
+  dlg.querySelector('.srch-tip').addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (b) { q.value = b.dataset.q; draw(); q.focus(); } });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
+drawResume();
+drawProg();
+addEventListener('popstate', () => route('pop'));
+addEventListener('hashchange', () => { if (!PATHS || isRoute(location.hash.slice(1))) { if (PATHS) history.replaceState(null, '', urlFor(curName())); route('push'); } });
+route('load');
+}
+</script>
+</body>
+</html>
