@@ -79,7 +79,12 @@ textarea{min-height:76px;resize:vertical}
 textarea:focus,input:focus{border-color:var(--blue);outline:none}
 
 /* header */
+.toolnav{position:sticky;top:var(--hdr,84px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-bottom:28px;order:0;width:auto;padding:0;-webkit-mask:none;mask:none}
+.toolnav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.toolnav a{flex:none;padding:12px 12px;font:600 14px/1 var(--sans);text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.toolnav a::after{display:none}.toolnav a:hover{color:var(--ink)}.toolnav a.on{color:var(--ink);border-bottom-color:var(--gold-b)}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.cta .ig .lbl{display:none}@media(min-width:1440px){.cta .ig .lbl{display:inline}}.cta .ig{padding:0 13px}
 .bar{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding-block:8px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand span{font:900 28px/1 var(--serif)}
@@ -289,6 +294,8 @@ footer{padding-block:40px;border-top:6px solid var(--gold-b)}
 
 /* round six: settings, chooser, drills */
 .btn.icon{padding:0;width:44px;justify-content:center}
+.cta #srchBtn,.cta #setBtn,.cta .ig{border-color:transparent;background:color-mix(in srgb,currentColor 7%,transparent)}.cta #srchBtn:hover,.cta #setBtn:hover,.cta .ig:hover{border-color:currentColor}
+.srch-box input::-webkit-search-cancel-button{display:none}
 .pop{margin:0;inset:auto;top:76px;right:max(16px,calc((100vw - 1240px)/2 + 24px));width:min(340px,calc(100vw - 32px));padding:20px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 14px 40px rgba(10,16,30,.25);position:fixed}
 .pop::backdrop{background:transparent}
 fieldset{border:0;padding:0;margin:14px 0 0}
@@ -328,6 +335,7 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
 :root[data-motion=reduce] .grade text{opacity:1}
 /* round five: rubrics, tools, more motion */
 .sec[id]{scroll-margin-top:calc(var(--hdr,84px) + 14px)}
+[data-view=resources] .sec[id]{scroll-margin-top:calc(var(--hdr,84px) + 62px)}
 .qtabs{position:relative;display:flex;gap:4px;margin-top:28px;border-bottom:1px solid var(--line);overflow-x:auto}
 .qtabs button{border:0;border-radius:0;color:var(--muted);flex:none;padding:0 16px}
 .qtabs button[aria-selected=true]{color:var(--ink)}
@@ -433,7 +441,7 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
     <div class="cta">
       <button class="btn icon srch" id="srchBtn" aria-label="Search the site" title="Search (press /)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="srch-l">Search</span><kbd>/</kbd></button>
       <button class="btn icon" id="setBtn" popovertarget="settings" aria-label="Display settings" title="Display settings"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
-      <a class="btn ig" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <a class="btn ig" aria-label="Themis on Instagram" title="Instagram" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="lbl">Instagram</span></a>
       <a class="btn solid" href="https://www.youtube.com/@Themis-YT?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
     </div>
   </div>
@@ -592,6 +600,7 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
   </div></div>
 
 
+  <nav class="toolnav" id="toolnav" aria-label="Jump to a tool"><div class="wrap"><a href="#drill">Drill</a><a href="#quiz">Quiz</a><a href="#outline">Outline</a><a href="#reading">Reading list</a><a href="#glossary">Glossary</a><a href="#thesis">Thesis checker</a><a href="#prompts">Prompts</a><a href="#timer">Timer</a></div></nav>
   <div class="sec" id="drill" style="padding-top:0"><div class="wrap">
     <h2>Drill one part</h2>
     <p class="sub">Pick an essay and the part you want to get better at. Warm-up gives you hints, exam mode gives you a clock.</p>
@@ -1405,7 +1414,7 @@ $('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm(
     if (x.kind === 'Chapter') sessionStorage.setItem('themis-tab:' + x.to, 'chapters');
     go(x.to);
     if (x.kind === 'Term') { const g = $('#gl-q'); g.value = x.title; g.dispatchEvent(new Event('input', { bubbles: true })); }
-    if (x.kind === 'Book') { const b = [...document.querySelectorAll('#rlList li')].find(li => li.querySelector('.t')?.textContent === x.title); if (b) { b.scrollIntoView({ block: 'center' }); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 1600); } }
+    if (x.kind === 'Book') setTimeout(() => { const b = [...document.querySelectorAll('#rlList li')].find(li => li.querySelector('.t')?.textContent === x.title); if (b) { b.scrollIntoView({ block: 'center' }); b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 1800); } }, 420);
   };
   const open = () => { if (dlg.open) return; q.value = ''; draw(); dlg.showModal(); q.focus(); };
   $('#srchBtn').addEventListener('click', open);
@@ -1422,6 +1431,19 @@ $('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm(
   list.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if (!a) return; e.preventDefault(); e.stopPropagation(); pick(+a.dataset.i); });
   dlg.querySelector('.srch-tip').addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (b) { q.value = b.dataset.q; draw(); q.focus(); } });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
+/* highlight the tool you're looking at */
+{
+  const links = [...document.querySelectorAll('#toolnav a')];
+  const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+  const spy = () => {
+    if (!document.querySelector('section[data-view=resources].on')) return;
+    const y = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 84) + 80;
+    let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    const on = links[cur]; if (on) { const bar = on.parentElement; if (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = on.offsetLeft - 16; }
+  };
+  addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
 }
 drawResume();
 drawProg();
