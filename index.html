@@ -1432,7 +1432,7 @@ checkThesis();
 {
   const hdr = document.querySelector('header');
   const setH = () => document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 'px');
-  setH(); addEventListener('resize', setH); document.addEventListener('themis:resize', () => requestAnimationFrame(setH));
+  setH(); addEventListener('resize', setH); if (window.ResizeObserver) new ResizeObserver(() => setH()).observe(hdr); document.addEventListener('themis:resize', () => requestAnimationFrame(setH));
 }
 
 /* small touches */
@@ -1513,7 +1513,7 @@ $('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm(
   const secs = links.map(a => document.getElementById(a.getAttribute('href').slice(1)));
   const spy = () => {
     if (!document.querySelector('section[data-view=resources].on')) return;
-    const y = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 84) + 80;
+    const y = document.getElementById('toolnav').getBoundingClientRect().bottom + 48;
     let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) cur = i; });
     links.forEach((a, i) => a.classList.toggle('on', i === cur));
     const on = links[cur]; if (on) { const bar = on.parentElement; if (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = on.offsetLeft - 16; }
