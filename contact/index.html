@@ -402,6 +402,16 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips button{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;color:var(--ink);background:none;transition:background .2s,color .2s,border-color .2s}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ofilters{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px}
+.olist{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.olist li{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--paper);display:grid;gap:6px;align-content:start;animation:fadein .3s ease-out both}
+.olist .meta{display:flex;gap:8px;align-items:center;font:700 12px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.olist .q{color:#16233F;background:var(--gold-b);padding:4px 7px;border-radius:3px}
+.olist .t{font:700 19px/1.3 var(--serif)}
+.olist .tip{font-size:14.5px;color:var(--muted)}
+.olist .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:14px;font-weight:600}
+.olist .links a{color:var(--blue)}.olist .links a.us{color:var(--ink)}
+.olist .none{grid-column:1/-1;border:0;background:none;color:var(--muted)}
 .rl{list-style:none;padding:0;margin:20px 0 0;columns:2 340px;column-gap:48px}
 .rl li{break-inside:avoid;padding:14px 0;border-top:1px solid var(--line);animation:fadein .35s ease-out both}
 .rl .t{font:700 21px/1.2 var(--serif)}
@@ -591,7 +601,7 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
       <div><p class="label">Learn it</p>
         <a href="#q3">Q3 argument notes</a><a href="#q2">Q2 rhetorical analysis notes</a><a href="#rubrics">Rubrics in plain English</a><a href="#glossary">Glossary</a><a href="#reading">Reading list</a></div>
       <div><p class="label">Practice it</p>
-        <a href="#drill">Drill one part of an essay</a><a href="#quiz">Name that choice quiz</a><a href="#thesis">Thesis checker</a><a href="#prompts">Practice prompts</a></div>
+        <a href="#drill">Drill one part of an essay</a><a href="#official">Real past exam questions</a><a href="#quiz">Name that choice quiz</a><a href="#thesis">Thesis checker</a><a href="#prompts">Practice prompts</a></div>
       <div><p class="label">Plan and time it</p>
         <a href="#outline">Q3 outline builder</a><a href="#timer">Exam timer</a></div>
       <div class="prog" id="prog" aria-live="polite"></div>
@@ -600,7 +610,7 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
   </div></div>
 
 
-  <nav class="toolnav" id="toolnav" aria-label="Jump to a tool"><div class="wrap"><a href="#drill">Drill</a><a href="#quiz">Quiz</a><a href="#outline">Outline</a><a href="#reading">Reading list</a><a href="#glossary">Glossary</a><a href="#thesis">Thesis checker</a><a href="#prompts">Prompts</a><a href="#timer">Timer</a></div></nav>
+  <nav class="toolnav" id="toolnav" aria-label="Jump to a tool"><div class="wrap"><a href="#drill">Drill</a><a href="#official">Real exam questions</a><a href="#quiz">Quiz</a><a href="#outline">Outline</a><a href="#reading">Reading list</a><a href="#glossary">Glossary</a><a href="#thesis">Thesis checker</a><a href="#prompts">Prompts</a><a href="#timer">Timer</a></div></nav>
   <div class="sec" id="drill" style="padding-top:0"><div class="wrap">
     <h2>Drill one part</h2>
     <p class="sub">Pick an essay and the part you want to get better at. Warm-up gives you hints, exam mode gives you a clock.</p>
@@ -610,6 +620,16 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
       <fieldset><legend>Mode</legend><div class="seg"><label><input type="radio" name="d-mode" value="warm" checked><span>Warm-up</span></label><label><input type="radio" name="d-mode" value="exam"><span>Exam mode</span></label></div></fieldset>
     </div>
     <div class="dcard" id="dCard"></div>
+  </div></div>
+  <div class="sec" id="official" style="padding-top:0"><div class="wrap">
+    <h2>Official practice</h2>
+    <p class="sub">Every free-response question the College Board has released on AP Central, with its real student samples and scoring notes. The PDFs open on their site. Only the three most recent years are public there; older ones are in AP Classroom through your teacher.</p>
+    <div class="ofilters">
+      <div class="chips" id="ofYear" role="group" aria-label="Filter by year"></div>
+      <div class="chips" id="ofType" role="group" aria-label="Filter by question"></div>
+    </div>
+    <ul class="olist" id="ofList"></ul>
+    <p class="credits">Questions, samples and scoring guidelines are the College Board's. The one-line summaries and tips are mine. <a href="https://apcentral.collegeboard.org/courses/ap-english-language-and-composition/exam/past-exam-questions" target="_blank" rel="noopener">See the full list on AP Central</a>.</p>
   </div></div>
   <div class="sec quiz" id="quiz" style="padding-top:0"><div class="wrap">
     <h2>Name that choice</h2>
@@ -738,7 +758,7 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
 </div>
 <div class="wrap fcols">
   <nav aria-label="Learn"><p>Learn</p><a href="#q3">Q3 argument</a><a href="#q2">Q2 rhetorical analysis</a><a href="#rubrics">Rubrics</a><a href="#glossary">Glossary</a><a href="#reading">Reading list</a></nav>
-  <nav aria-label="Practice"><p>Practice</p><a href="#drill">Drill one part</a><a href="#quiz">Name that choice</a><a href="#thesis">Thesis checker</a><a href="#prompts">Practice prompts</a><a href="#timer">Exam timer</a></nav>
+  <nav aria-label="Practice"><p>Practice</p><a href="#drill">Drill one part</a><a href="#official">Real exam questions</a><a href="#quiz">Name that choice</a><a href="#thesis">Thesis checker</a><a href="#prompts">Practice prompts</a><a href="#timer">Exam timer</a></nav>
   <nav aria-label="Themis"><p>Themis</p><a href="#about">About</a><a href="#contact">Contact</a><a href="#videos">All videos</a><button type="button" data-open-search>Search the site</button></nav>
   <p class="fnote">Free, no account needed. Your progress stays on this device. Not affiliated with the College Board.</p>
 </div></footer>
@@ -865,7 +885,7 @@ function renderLesson(v) {
 }
 
 /* routing: every page has its own address, so reload, back, forward and shared links all land in the same spot */
-const TOOLS = ['quiz', 'outline', 'timer', 'glossary', 'thesis', 'prompts', 'reading', 'drill'];
+const TOOLS = ['official', 'quiz', 'outline', 'timer', 'glossary', 'thesis', 'prompts', 'reading', 'drill'];
 const PATHS = EMBED && location.protocol !== 'file:'; // the live site uses real paths; previews use #hash
 const isRoute = n => n === 'home' || n === 'notfound' || TOOLS.includes(n) || videos.some(x => x.key === n) || !!document.querySelector(`section.view[data-view="${n}"]`);
 function curName() {
@@ -925,7 +945,7 @@ function doRoute(how) {
   navEnd();
   if (typeof noteLast === 'function') noteLast();
 }
-const TITLES = { notfound: 'Page not found', home: '', videos: 'Videos', resources: 'Study tools', rubrics: 'Rubrics', about: 'About', contact: 'Contact', q3: 'Q3 argument essay', q2: 'Q2 rhetorical analysis', quiz: 'Name that choice quiz', outline: 'Q3 outline builder', timer: 'Exam timer', glossary: 'Glossary', thesis: 'Thesis checker', prompts: 'Practice prompts', reading: 'Reading list', drill: 'Drill one part' };
+const TITLES = { official: 'Official practice', notfound: 'Page not found', home: '', videos: 'Videos', resources: 'Study tools', rubrics: 'Rubrics', about: 'About', contact: 'Contact', q3: 'Q3 argument essay', q2: 'Q2 rhetorical analysis', quiz: 'Name that choice quiz', outline: 'Q3 outline builder', timer: 'Exam timer', glossary: 'Glossary', thesis: 'Thesis checker', prompts: 'Practice prompts', reading: 'Reading list', drill: 'Drill one part' };
 function navEnd() { const nv = document.getElementById('nav'); nv.classList.toggle('end', nv.scrollLeft + nv.clientWidth >= nv.scrollWidth - 4); }
 document.getElementById('nav').addEventListener('scroll', navEnd, { passive: true });
 addEventListener('resize', navEnd);
@@ -1216,6 +1236,49 @@ addEventListener('resize', moveInd);
 renderRubric();
 
 
+/* official practice: links to the College Board's own released questions */
+const CB = 'https://apcentral.collegeboard.org/media/pdf/';
+const OFFICIAL = [
+ [2026, '', 1, 'Is napping worth it? Six sources, including a graph and a photo.'],
+ [2026, '', 2, "Laura Amy Schlitz's 2008 Newbery Medal speech, built around a story about flying a kite."],
+ [2026, '', 3, "Mae Jemison on weighing other people's opinions and forming your own view. (The one I wrote on.)"],
+ [2025, '1', 1, 'What should space agencies weigh most when dealing with space junk?'],
+ [2025, '1', 2, "David Treuer's introduction to Rez Life, on what Native Americans have contributed to the United States."],
+ [2025, '1', 3, "Naomi Osaka's take on living in the present moment."],
+ [2025, '2', 1, 'How much are mapping apps and GPS really worth?'],
+ [2025, '2', 2, 'Raquel Vasquez Gilliland on why connecting with nature matters.'],
+ [2025, '2', 3, 'Amanda Gorman on optimism and pessimism.'],
+ [2024, '1', 1, 'Are historic preservation laws worth having?'],
+ [2024, '1', 2, 'Reshma Saujani on what courage means, from her memoir.'],
+ [2024, '1', 3, 'Can selfies work as a record of your life?'],
+ [2024, '2', 1, 'What should cities weigh most when regulating food trucks?'],
+ [2024, '2', 2, "Simu Liu's memoir, about leaving China at four to join his parents in Canada."],
+ [2024, '2', 3, "Jimmy Santiago Baca's claim that Americans value things over life stories."]
+];
+const OTIPS = {
+  1: ['Pick a side first, then use the sources as evidence, not a summary.', '#rubrics', 'Q1 rubric'],
+  2: ['Name two or three choices and run each through device, effect, purpose.', '#q2', 'Q2 lesson'],
+  3: ['Outline in five minutes with the six questions, then argue with one example you know well.', '#outline', 'Outline builder']
+};
+{
+  let yr = 'all', ty = 'all';
+  const years = ['all', ...new Set(OFFICIAL.map(o => o[0]))];
+  const chips = (el, list, cur, label) => { $(el).innerHTML = list.map(v => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${v === 'all' ? label : (v > 3 ? v : 'Q' + v)}</button>`).join(''); };
+  const yy = y => String(y).slice(2), st = set => set ? '-set-' + set : '';
+  const draw = () => {
+    chips('#ofYear', years, yr, 'All years'); chips('#ofType', ['all', 1, 2, 3], ty, 'All questions');
+    const rows = OFFICIAL.filter(o => (yr === 'all' || String(o[0]) === String(yr)) && (ty === 'all' || String(o[2]) === String(ty)));
+    $('#ofList').innerHTML = rows.length ? rows.map(([y, set, q, note], i) => {
+      const tip = OTIPS[q];
+      const cr = y < 2026 ? `<a href="${CB}ap${yy(y)}-cr-report-english-language${st(set)}.pdf" target="_blank" rel="noopener">Chief reader report</a>` : '';
+      return `<li style="animation-delay:${Math.min(i, 8) * 30}ms"><p class="meta"><span class="q">Q${q}</span>${y}${set ? ' · Set ' + set : ''} · ${['', 'Synthesis', 'Rhetorical analysis', 'Argument'][q]}</p><p class="t">${esc(note)}</p><p class="tip">${esc(tip[0])}</p><p class="links"><a href="${CB}ap${yy(y)}-frq-english-language${st(set)}.pdf" target="_blank" rel="noopener">The prompt</a><a href="${CB}ap${yy(y)}-apc-english-language-q${q}${st(set)}.pdf" target="_blank" rel="noopener">Real student samples</a><a href="${CB}ap${yy(y)}-sg-english-language${st(set)}.pdf" target="_blank" rel="noopener">Scoring guide</a>${cr}<a class="us" href="${tip[1]}">${tip[2]} →</a></p></li>`;
+    }).join('') : '<li class="none">Nothing matches that pair. Try All years.</li>';
+  };
+  $('#ofYear').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { yr = b.dataset.v; draw(); } });
+  $('#ofType').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ty = b.dataset.v; draw(); } });
+  draw();
+}
+
 /* reading list */
 let READ_LIST = [];
 const FACES = {'F. Scott Fitzgerald':'fitzgerald','Mary Shelley':'shelley','William Shakespeare':'shakespeare','Homer':'homer','Fyodor Dostoevsky':'dostoevsky','Frederick Douglass':'douglass','Martin Luther King Jr.':'king','Henry David Thoreau':'thoreau','Ralph Waldo Emerson':'emerson','Jonathan Swift':'swift','Mary Wollstonecraft':'wollstonecraft','Virginia Woolf':'woolf','Abraham Lincoln':'lincoln'};
@@ -1398,6 +1461,8 @@ $('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm(
   videos.forEach(v => { add('Lesson', v.short, v.title, v.key, v.blurb); (v.chapters || []).forEach(([ts, c]) => add('Chapter', c, v.short + ' at ' + ts, v.key, 'chapters')); });
   (typeof GLOSS !== 'undefined' ? GLOSS : []).forEach(([term, group, def]) => add('Term', term, def, 'glossary', group));
   READ_LIST.forEach(r => add('Book', r[0], r[1] + ', ' + r[2], 'reading', r[3].join(' ')));
+  add('Tool', 'Official practice', 'Real released exam questions with student samples', 'official', 'past exams frq college board sample essays scoring');
+  OFFICIAL.forEach(([y, set, q, note]) => add('Exam', note, y + (set ? ' set ' + set : '') + ' Q' + q, 'official', 'past exam frq'));
   const mark = (t, w) => { let h = esc(t); w.forEach(x => { if (x) h = h.replace(new RegExp('(' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return h; };
   let hits = [], sel = 0;
   const draw = () => {
