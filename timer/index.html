@@ -277,6 +277,13 @@ footer{padding-block:40px;border-top:6px solid var(--gold-b)}
 .foot{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 .foot .mark{width:56px;height:56px}
 .foot .end{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(243,243,239,.16)}
+.fcols nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;order:0;width:auto;overflow:visible;-webkit-mask:none;mask:none;padding:0}
+.fcols nav p{font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-b);margin-bottom:6px}
+.fcols nav a,.fcols nav button{padding:2px 0;font:500 15px/1.5 var(--sans);color:var(--bandsoft);text-decoration:none;background:none;border:0;cursor:pointer}
+.fcols nav a::after{display:none}.fcols nav a:hover,.fcols nav button:hover{color:var(--bandink);text-decoration:underline}
+.fnote{grid-column:1/-1;font-size:13px;color:var(--bandsoft);opacity:.8}
+@media(max-width:560px){.fcols{grid-template-columns:1fr 1fr}}
 
 
 
@@ -719,6 +726,12 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
     <a class="btn ig" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener">Instagram</a>
     <a class="btn solid" href="https://www.youtube.com/@Themis-YT" target="_blank" rel="noopener">YouTube</a>
   </div>
+</div>
+<div class="wrap fcols">
+  <nav aria-label="Learn"><p>Learn</p><a href="#q3">Q3 argument</a><a href="#q2">Q2 rhetorical analysis</a><a href="#rubrics">Rubrics</a><a href="#glossary">Glossary</a><a href="#reading">Reading list</a></nav>
+  <nav aria-label="Practice"><p>Practice</p><a href="#drill">Drill one part</a><a href="#quiz">Name that choice</a><a href="#thesis">Thesis checker</a><a href="#prompts">Practice prompts</a><a href="#timer">Exam timer</a></nav>
+  <nav aria-label="Themis"><p>Themis</p><a href="#about">About</a><a href="#contact">Contact</a><a href="#videos">All videos</a><button type="button" data-open-search>Search the site</button></nav>
+  <p class="fnote">Free, no account needed. Your progress stays on this device. Not affiliated with the College Board.</p>
 </div></footer>
 
 <script>
@@ -1388,7 +1401,7 @@ $('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm(
   };
   const pick = i => {
     const x = hits[i]; if (!x) return;
-    dlg.close();
+    q.blur(); dlg.close();
     if (x.kind === 'Chapter') sessionStorage.setItem('themis-tab:' + x.to, 'chapters');
     go(x.to);
     if (x.kind === 'Term') { const g = $('#gl-q'); g.value = x.title; g.dispatchEvent(new Event('input', { bubbles: true })); }
