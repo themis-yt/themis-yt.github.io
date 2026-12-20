@@ -246,6 +246,46 @@ footer{padding-block:40px;border-top:6px solid var(--gold-b)}
 .foot .end{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 
 
+
+/* round six: settings, chooser, drills */
+.btn.icon{padding:0;width:44px;justify-content:center}
+.pop{margin:0;inset:auto;top:76px;right:max(16px,calc((100vw - 1240px)/2 + 24px));width:min(340px,calc(100vw - 32px));padding:20px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 14px 40px rgba(10,16,30,.25);position:fixed}
+.pop::backdrop{background:transparent}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;padding:0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--gold-b);outline-offset:2px}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.9fr);gap:clamp(18px,3vw,40px);margin-top:30px;border-top:2px solid var(--ink);padding-top:22px}
+@media(max-width:900px){.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.paths{grid-template-columns:minmax(0,1fr)}}
+.paths a{display:block;font:700 21px/1.25 var(--serif);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.paths a:hover{color:var(--blue)}
+.paths a::after{content:" \2192";color:var(--blue);opacity:0;transition:opacity .2s}
+.paths a:hover::after{opacity:1}
+.prog{background:var(--paper);border:1.5px solid var(--line);border-radius:4px;padding:16px;align-self:start}
+.prog p+p{margin-top:6px}
+.prog b{font:900 24px/1 var(--serif);color:var(--blue);margin-right:4px}
+.linkish{border:0;padding:0;min-height:36px;font-size:14px;color:var(--muted);text-decoration:underline;background:none}
+.dpick{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:20px}
+.dcard{margin-top:24px;padding:clamp(18px,3vw,30px);background:var(--paper);border:1.5px solid var(--line);border-radius:6px}
+.dcard textarea{margin-top:6px}
+.dl{display:block;font-weight:600;font-size:15px;margin-top:16px}
+.hint{margin-top:12px;padding:10px 14px;border-left:3px solid var(--gold-b);background:color-mix(in srgb,var(--gold-b) 10%,transparent);font-size:15.5px}
+.hint .qs{margin-top:8px}
+.dans{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);animation:fadein .35s ease-out both}
+.dans p+p{margin-top:8px}
+.dclock{font:900 28px/1 var(--serif);font-variant-numeric:tabular-nums;align-self:center;margin-left:auto}
+.dclock.over{color:var(--red)}
+:root[data-text=lg] body{zoom:1.12}:root[data-text=xl] body{zoom:1.25}
+:root[data-motion=reduce] *{animation:none!important;transition:none!important}
+:root[data-motion=reduce] .scribble path,:root[data-motion=reduce] .circled path,:root[data-motion=reduce] .grade path{stroke-dashoffset:0}
+:root[data-motion=reduce] .hand.write{clip-path:none}
+:root[data-motion=reduce] .formula .f,:root[data-motion=reduce] .formula .arrow{opacity:1;transform:none}
+:root[data-motion=reduce] .grade text{opacity:1}
 /* round five: rubrics, tools, more motion */
 .sec[id]{scroll-margin-top:calc(var(--hdr,84px) + 14px)}
 .qtabs{position:relative;display:flex;gap:4px;margin-top:28px;border-bottom:1px solid var(--line);overflow-x:auto}
@@ -350,11 +390,20 @@ footer{padding-block:40px;border-top:6px solid var(--gold-b)}
       <a href="#home">Home</a><a href="#videos">Videos</a><a href="#resources">Study tools</a><a href="#rubrics">Rubrics</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <div class="cta">
+      <button class="btn icon" id="setBtn" popovertarget="settings" aria-label="Display settings" title="Display settings"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
       <a class="btn ig" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
       <a class="btn solid" href="https://www.youtube.com/@Themis-YT?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
     </div>
   </div>
 </header>
+<div id="settings" popover class="pop" aria-label="Display settings">
+  <p class="serif" style="font-size:24px">Display</p>
+  <fieldset><legend>Theme</legend><div class="seg"><label><input type="radio" name="st-theme" value="auto"><span>Auto</span></label><label><input type="radio" name="st-theme" value="light"><span>Light</span></label><label><input type="radio" name="st-theme" value="dark"><span>Dark</span></label></div></fieldset>
+  <fieldset><legend>Text size</legend><div class="seg"><label><input type="radio" name="st-text" value="md"><span>Normal</span></label><label><input type="radio" name="st-text" value="lg"><span>Large</span></label><label><input type="radio" name="st-text" value="xl"><span>Larger</span></label></div></fieldset>
+  <fieldset><legend>Animations</legend><div class="seg"><label><input type="radio" name="st-motion" value="full"><span>On</span></label><label><input type="radio" name="st-motion" value="reduce"><span>Calm</span></label></div></fieldset>
+  <p class="muted" style="font-size:13px;margin-top:12px">Saved on this device.</p>
+  <button class="btn" popovertarget="settings" popovertargetaction="hide" style="margin-top:10px">Done</button>
+</div>
 
 <main>
 <!-- HOME -->
@@ -470,28 +519,38 @@ footer{padding-block:40px;border-top:6px solid var(--gold-b)}
   <div class="sec"><div class="wrap">
     <h2>Study tools</h2>
     <p class="sub">My notes from each video, plus a few things I wish I'd had when I was studying.</p>
-    <div class="toc">
-      <a href="#q3"><div><p class="serif">Q3 argument notes</p><p class="muted">Thesis, the six outline questions, commentary, and the counterargument move.</p></div><span class="go">Open</span></a>
-      <a href="#q2"><div><p class="serif">Q2 rhetorical analysis notes</p><p class="muted">The formula and all seven choices, each with the speech I used.</p></div><span class="go">Open</span></a>
-      <a href="#quiz"><div><p class="serif">Name that choice</p><p class="muted">Quick quiz on the seven Q2 choices.</p></div><span class="go">Jump down</span></a>
-      <a href="#outline"><div><p class="serif">Q3 outline builder</p><p class="muted">Plan a Q3 essay in about five minutes.</p></div><span class="go">Jump down</span></a>
-      <a href="#rubrics"><div><p class="serif">Rubrics in plain English</p><p class="muted">What each row wants for Q1, Q2 and Q3, plus a self-scorer.</p></div><span class="go">Open</span></a>
-      <a href="#reading"><div><p class="serif">Reading list</p><p class="muted">Books and speeches that work as evidence, sorted by theme.</p></div><span class="go">Jump down</span></a>
-      <a href="#glossary"><div><p class="serif">Glossary</p><p class="muted">Every rhetorical term from the Q2 video, searchable.</p></div><span class="go">Jump down</span></a>
-      <a href="#thesis"><div><p class="serif">Thesis checker</p><p class="muted">Catch a thesis that doesn't take a side.</p></div><span class="go">Jump down</span></a>
-      <a href="#prompts"><div><p class="serif">Practice prompts</p><p class="muted">Q3-style claims to write about.</p></div><span class="go">Jump down</span></a>
-      <a href="#timer"><div><p class="serif">Exam timer</p><p class="muted">The real free-response timing, split into parts.</p></div><span class="go">Jump down</span></a>
+    <div class="paths">
+      <div><p class="label">Learn it</p>
+        <a href="#q3">Q3 argument notes</a><a href="#q2">Q2 rhetorical analysis notes</a><a href="#rubrics">Rubrics in plain English</a><a href="#glossary">Glossary</a><a href="#reading">Reading list</a></div>
+      <div><p class="label">Practice it</p>
+        <a href="#drill">Drill one part of an essay</a><a href="#quiz">Name that choice quiz</a><a href="#thesis">Thesis checker</a><a href="#prompts">Practice prompts</a></div>
+      <div><p class="label">Plan and time it</p>
+        <a href="#outline">Q3 outline builder</a><a href="#timer">Exam timer</a></div>
+      <div class="prog" id="prog" aria-live="polite"></div>
+    </div>
     </div>
   </div></div>
 
+
+  <div class="sec" id="drill" style="padding-top:0"><div class="wrap">
+    <h2>Drill one part</h2>
+    <p class="sub">Pick an essay and the part you want to get better at. Warm-up gives you hints, exam mode gives you a clock.</p>
+    <div class="dpick">
+      <fieldset><legend>Essay</legend><div class="seg"><label><input type="radio" name="d-q" value="q3" checked><span>Q3 argument</span></label><label><input type="radio" name="d-q" value="q2"><span>Q2 rhetorical analysis</span></label></div></fieldset>
+      <fieldset><legend>Part</legend><div class="seg" id="dParts"></div></fieldset>
+      <fieldset><legend>Mode</legend><div class="seg"><label><input type="radio" name="d-mode" value="warm" checked><span>Warm-up</span></label><label><input type="radio" name="d-mode" value="exam"><span>Exam mode</span></label></div></fieldset>
+    </div>
+    <div class="dcard" id="dCard"></div>
+  </div></div>
   <div class="sec quiz" id="quiz" style="padding-top:0"><div class="wrap">
     <h2>Name that choice</h2>
     <p class="sub">Every line here is from a speech I used in the Q2 video. Which of the seven is it?</p>
+    <div class="seg" id="qLevel" style="margin-top:18px" role="radiogroup" aria-label="Quiz difficulty"><label><input type="radio" name="q-lvl" value="3"><span>Easy: 3 choices</span></label><label><input type="radio" name="q-lvl" value="7" checked><span>Full: all 7</span></label></div>
     <p class="label" id="qNum" style="margin-top:22px"></p>
     <p class="q" id="qText"></p>
     <div class="opts" id="qOpts"></div>
     <p class="fb" id="qFb" aria-live="polite"></p>
-    <div class="row"><button id="qNext" class="btn solid" hidden>Next one</button><button id="qAgain" class="btn" hidden>Start over</button></div>
+    <div class="row"><button id="qNext" class="btn solid" hidden>Next one</button><button id="qAgain" class="btn" hidden>Start over</button><button id="qMissed" class="btn" hidden>Redo the ones I missed</button></div>
   </div></div>
 
   <div class="sec" id="outline" style="padding-top:0"><div class="wrap">
@@ -730,14 +789,14 @@ function renderLesson(v) {
 
 /* routing */
 function route() {
-  if (document.startViewTransition && routed && !matchMedia('(prefers-reduced-motion: reduce)').matches) { routed = true; return document.startViewTransition(doRoute); }
+  if (document.startViewTransition && routed && !calm()) { routed = true; return document.startViewTransition(doRoute); }
   routed = true; doRoute();
 }
 let routed = false;
 function doRoute() {
   const name = location.hash.slice(1) || 'home';
   const v = videos.find(x => x.key === name);
-  const inTools = ['quiz', 'outline', 'timer', 'glossary', 'thesis', 'prompts', 'reading'].includes(name);
+  const inTools = ['quiz', 'outline', 'timer', 'glossary', 'thesis', 'prompts', 'reading', 'drill'].includes(name);
   const view = v ? 'lesson' : inTools ? 'resources' : (document.querySelector(`[data-view="${name}"]`) ? name : 'home');
   document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.dataset.view === view));
   document.querySelectorAll('#nav a').forEach(a => {
@@ -755,7 +814,7 @@ document.querySelector('.tabs').addEventListener('click', e => {
 
 /* confetti for finishing a lesson */
 const burst = el => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (calm()) return;
   const r = el.getBoundingClientRect(), cols = ['#D9B44A', '#16233F', '#2E6B3C', '#E5484D', '#2B559A'];
   for (let i = 0; i < 18; i++) {
     const s = document.createElement('span'), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
@@ -766,40 +825,171 @@ const burst = el => {
   }
 };
 $('#watched').addEventListener('change', e => {
-  seen[cur.key] = e.target.checked; save(); if (e.target.checked) burst(e.target); renderLesson(cur);
+  seen[cur.key] = e.target.checked; save(); if (e.target.checked) burst(e.target); renderLesson(cur); drawProg();
 });
+
+/* saved stuff, all in this browser only */
+const store = {
+  get: k => { try { return localStorage.getItem('themis-' + k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem('themis-' + k, v); } catch (e) {} }
+};
+const calm = () => document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* display settings */
+{
+  const root = document.documentElement;
+  const apply = () => {
+    const t = store.get('theme') || 'auto', x = store.get('text') || 'md', m = store.get('motion') || 'full';
+    if (t === 'auto') delete root.dataset.theme; else root.dataset.theme = t;
+    root.dataset.text = x; root.dataset.motion = m;
+    document.querySelectorAll('#settings input').forEach(i => { i.checked = ({'st-theme': t, 'st-text': x, 'st-motion': m})[i.name] === i.value; });
+    document.dispatchEvent(new Event('themis:resize'));
+  };
+  $('#settings').addEventListener('change', e => { store.set(e.target.name.slice(3), e.target.value); apply(); });
+  apply();
+}
+
+/* progress */
+function drawProg() {
+  const watched = videos.filter(v => seen[v.key]).length, best = store.get('quizBest'), drills = +(store.get('drills') || 0);
+  $('#prog').innerHTML = `<p class="label">Your progress</p><p><b>${watched}</b> of ${videos.length} videos watched</p><p><b>${best === null ? 'none' : best + '/7'}</b> best quiz score</p><p><b>${drills}</b> ${drills === 1 ? 'drill' : 'drills'} done</p><button class="linkish" id="progReset" type="button">Reset my progress</button>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.id !== 'progReset') return;
+  if (e.target.dataset.sure !== '1') { e.target.dataset.sure = '1'; e.target.textContent = 'Tap again to reset'; return; }
+  ['quizBest', 'drills', 'watched', 'checks'].forEach(k => { try { localStorage.removeItem('themis-' + k); } catch (x) {} });
+  Object.keys(seen).forEach(k => delete seen[k]);
+  if (typeof rubricChecks === 'object') { Object.keys(rubricChecks).forEach(k => delete rubricChecks[k]); renderRubric(); }
+  if (cur) renderLesson(cur);
+  drawProg();
+});
+
+/* drills built from the two videos */
+{
+  const P3 = [
+    {claim: 'Never be limited by other people\'s limited imaginations.', side: 'agree', ev: 'Virginia Woolf, A Room of One\'s Own', model: 'Woolf shows that women were kept from writing because nobody imagined they could, not because they lacked talent. If they had listened to those limits, the work would never exist. That proves the claim: other people\'s small expectations are a ceiling only if you accept them.', counter: 'While ignoring everyone can work, it can also go badly. Kanye tuning out every critic shows where confidence turns into not listening at all. So the better version is: ignore people\'s limits, not their feedback.'},
+    {claim: 'Striving for perfection does more harm than good.', side: 'agree', ev: 'Looksmaxxing', model: 'Looksmaxxing turns normal self-improvement into a checklist nobody can finish. Every flaw becomes a problem to fix, so the person never feels done. That is the harm of chasing perfection: the goal keeps moving, and confidence goes down instead of up.', counter: 'While perfectionism hurts most people, a surgeon or a pilot needs close to zero mistakes. Where errors cost lives, high standards are the job. So perfection is harmful as a personal goal, not as a safety standard.'},
+    {claim: 'Fitting in matters more than standing out.', side: 'disagree', ev: 'Mean Girls', model: 'Cady gets into the Plastics by copying them, and she loses her friends and herself in the process. Fitting in costs her the things that made her worth knowing. That shows fitting in is not worth more than standing out, because what you trade for it is you.', counter: 'While standing out is usually worth it, a new kid in a new country may need to fit in first just to get by. Belonging can be a step toward standing out, not the opposite of it.'},
+    {claim: 'Comfort is the enemy of growth.', side: 'agree', ev: 'The Odyssey', model: 'Odysseus is offered an easy life twice, on Calypso\'s island and with the Lotus-eaters, and taking either would mean never getting home. Growth only happens when he leaves the comfortable place. That shows comfort can trap you in place.', counter: 'While too much comfort stalls you, people also need rest to grow at all. Burnout is what happens with zero comfort. So the real enemy is staying comfortable forever, not being comfortable sometimes.'}
+  ];
+  const PARTS = {
+    q3: [['thesis', 'Thesis'], ['evidence', 'Evidence'], ['commentary', 'Commentary'], ['counter', 'Counterargument']],
+    q2: [['formula', 'Full formula'], ['device', 'Device'], ['effect', 'Effect and purpose']]
+  };
+  let q = 'q3', part = 'thesis', mode = 'warm', item = null, tick = null;
+  const pickPart = () => {
+    if (!PARTS[q].some(p => p[0] === part)) part = PARTS[q][0][0];
+    $('#dParts').innerHTML = PARTS[q].map(p => `<label><input type="radio" name="d-part" value="${p[0]}" ${p[0] === part ? 'checked' : ''}><span>${p[1]}</span></label>`).join('');
+  };
+  const rand = a => a[Math.floor(Math.random() * a.length)];
+  const field = (id, label, ph) => `<label class="dl" for="${id}">${label}</label><textarea id="${id}" placeholder="${esc(ph || '')}"></textarea>`;
+  const draw = () => {
+    clearInterval(tick); tick = null;
+    const warm = mode === 'warm';
+    let html = '';
+    if (q === 'q3') {
+      item = rand(P3);
+      html += `<p class="label">The prompt</p><p class="prompt" style="margin-top:6px">“${esc(item.claim)}” How far is this true?</p>`;
+      if (part === 'thesis') {
+        html += (warm ? `<p class="hint">Pick a side and say it in one sentence. Skip the roadmap.</p>` : '') + field('dA', 'Your thesis', 'One sentence. Take a side.');
+      } else if (part === 'evidence') {
+        html += (warm ? `<div class="hint"><p>Stuck? Ask yourself:</p><div class="qs">${sixQs.map(x => `<p>${esc(x)}</p>`).join('')}</div></div>` : '') + field('dA', 'Your evidence (one or two specific examples)', 'A book, movie, event, anything you actually know');
+      } else if (part === 'commentary') {
+        html += `<p class="label" style="margin-top:14px">Your side: ${item.side === 'agree' ? 'I agree' : 'I disagree'} · Your evidence: ${esc(item.ev)}</p>` + (warm ? `<p class="hint">Say what happens in the example, then say exactly why that proves your side. End by connecting it back to the prompt.</p>` : '') + field('dA', 'Your commentary', 'How does this example prove your thesis?');
+      } else {
+        html += `<p class="label" style="margin-top:14px">Your side: ${item.side === 'agree' ? 'I agree' : 'I disagree'}</p>` + (warm ? `<p class="hint">Go to the extreme. Where does your side break? Start with "While this may be true..." and end on the more careful version of your claim.</p>` : '') + field('dA', 'Your counterargument paragraph idea', 'While this may be true...');
+      }
+    } else {
+      item = rand(choices);
+      html += `<p class="label">The line</p><p class="prompt" style="margin-top:6px">“${esc(item[3])}”</p><p class="src">${esc(item[4])}</p>`;
+      if (part === 'formula') {
+        html += warm ? field('dA', 'Device: what is the speaker doing?') + field('dB', 'Effect: what does it do to the audience right then?') + field('dC', 'Purpose: how does that help the bigger goal?') : field('dA', 'Your analysis sentence or two', 'Device, effect, purpose');
+      } else if (part === 'device') {
+        html += (warm ? `<p class="hint">Use the umbrella word if you don't know the fancy one.</p>` : '') + `<div class="opts" id="dOpts">${choices.map(c => `<button class="btn" type="button" data-n="${esc(c[0])}">${esc(c[0])}</button>`).join('')}</div>`;
+      } else {
+        html += `<p class="label" style="margin-top:14px">The choice: ${esc(item[0])}</p>` + (warm ? `<p class="hint">If your sentence could describe any speech ever written, it is too vague.</p>` : '') + field('dA', 'Effect and purpose', 'It makes the audience... so that...');
+      }
+    }
+    html += `<div class="row">${part === 'device' && q === 'q2' ? '' : '<button class="btn solid" type="button" id="dShow">Show my take</button>'}<button class="btn" type="button" id="dNew">New one</button>${mode === 'exam' ? '<span class="dclock" id="dClock" aria-live="off">5:00</span>' : ''}</div><div class="dans" id="dAns" hidden></div>`;
+    $('#dCard').innerHTML = html;
+    if (mode === 'exam') {
+      let left = 300; const t0 = Date.now();
+      tick = setInterval(() => { left = 300 - Math.floor((Date.now() - t0) / 1000); const c = $('#dClock'); if (!c) { clearInterval(tick); return; } c.textContent = left > 0 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Time'; if (left <= 0) { clearInterval(tick); c.classList.add('over'); } }, 500);
+    }
+  };
+  const answer = () => {
+    let a = '';
+    if (q === 'q3') {
+      if (part === 'thesis') a = `<p><b>Mine:</b> “${esc(item.claim.replace(/\.$/, ''))}${item.side === 'agree' ? '' : ' is wrong'}.” That's a whole thesis. Picking the side is the point, not sounding fancy.</p>`;
+      else if (part === 'evidence') a = `<p><b>One that works:</b> ${esc(item.ev)}. Pick the thing you could talk about for a whole paragraph. One good example beats three you half know.</p>`;
+      else if (part === 'commentary') a = `<p><b>How I'd explain it:</b> ${esc(item.model)}</p>`;
+      else a = `<p><b>How I'd do it:</b> ${esc(item.counter)}</p>`;
+      const v = ($('#dA')?.value || '').trim();
+      if (part === 'thesis' && v) { $('#tc-text').value = v; checkThesis(); a += `<p class="muted">Your thesis is also in the thesis checker below.</p>`; }
+    } else {
+      a = `<p><b>${esc(item[0])}.</b> ${esc(item[5])}</p>`;
+    }
+    $('#dAns').innerHTML = a + `<button class="linkish" type="button" id="dDone">I got it, count this one</button>`;
+    $('#dAns').hidden = false;
+  };
+  $('#drill').addEventListener('change', e => {
+    if (e.target.name === 'd-q') { q = e.target.value; pickPart(); }
+    else if (e.target.name === 'd-part') part = e.target.value;
+    else if (e.target.name === 'd-mode') mode = e.target.value;
+    else return;
+    draw();
+  });
+  $('#drill').addEventListener('click', e => {
+    const id = e.target.id;
+    if (id === 'dShow') answer();
+    else if (id === 'dNew') draw();
+    else if (id === 'dDone') { store.set('drills', +(store.get('drills') || 0) + 1); e.target.replaceWith(Object.assign(document.createElement('p'), {className: 'muted', textContent: 'Counted. Nice.'})); burst($('#dAns')); drawProg(); }
+    const b = e.target.closest('#dOpts button');
+    if (b && !b.disabled) {
+      const ok = b.dataset.n === item[0];
+      $('#dOpts').querySelectorAll('button').forEach(x => { if (x.dataset.n === item[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); x.disabled = true; });
+      if (ok) burst(b);
+      answer();
+    }
+  });
+  pickPart(); draw();
+}
 
 /* quiz */
 {
-  let order = [], qi = 0, score = 0;
+  let order = [], qi = 0, score = 0, missed = [], level = 7;
   const names = choices.map(c => c[0]);
-  const start = () => {
-    order = names.map((_, i) => i);
-    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    qi = 0; score = 0; ask();
-  };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const start = (only) => { order = shuffle(only ? only.slice() : names.map((_, i) => i)); qi = 0; score = 0; missed = []; ask(); };
   const ask = () => {
     const c = choices[order[qi]];
     $('#qNum').textContent = `${qi + 1} of ${order.length} · ${score} right so far`;
     $('#qText').innerHTML = `“${esc(c[3])}” <span class="src" style="display:block;font-style:normal">${esc(c[4])}</span>`;
-    $('#qOpts').innerHTML = names.map(n => `<button class="btn" data-n="${esc(n)}">${esc(n)}</button>`).join('');
-    $('#qFb').textContent = ''; $('#qNext').hidden = true; $('#qAgain').hidden = true;
+    const opts = level >= 7 ? names : shuffle([c[0], ...shuffle(names.filter(n => n !== c[0])).slice(0, level - 1)]);
+    $('#qOpts').innerHTML = opts.map(n => `<button class="btn" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+    $('#qFb').textContent = ''; $('#qNext').hidden = true; $('#qAgain').hidden = true; $('#qMissed').hidden = true;
+    delete $('#qOpts').dataset.done;
   };
   $('#qOpts').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || $('#qOpts').dataset.done === String(qi)) return;
     const c = choices[order[qi]], ok = b.dataset.n === c[0];
     $('#qOpts').dataset.done = String(qi);
-    if (ok) score++;
+    if (ok) score++; else missed.push(order[qi]);
     $('#qNum').textContent = `${qi + 1} of ${order.length} · ${score} right so far`;
     $('#qOpts').querySelectorAll('button').forEach(x => { if (x.dataset.n === c[0]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); x.disabled = true; });
     $('#qFb').textContent = (ok ? 'Yep. ' : `Not quite, it's ${c[0].toLowerCase()}. `) + c[5];
     if (ok) burst(b);
     const last = qi === order.length - 1;
-    $('#qNext').hidden = last; $('#qAgain').hidden = !last;
-    if (last) $('#qNum').textContent = `Done: ${score} of ${order.length}` + (score === order.length ? '. Perfect, go take the real thing.' : '');
+    $('#qNext').hidden = last; $('#qAgain').hidden = !last; $('#qMissed').hidden = !last || !missed.length;
+    if (last) {
+      $('#qNum').textContent = `Done: ${score} of ${order.length}` + (score === order.length ? '. Perfect, go take the real thing.' : '');
+      if (order.length === 7) { const best = +(store.get('quizBest') || 0); if (score > best) store.set('quizBest', score); drawProg(); }
+    }
   });
-  $('#qNext').addEventListener('click', () => { qi++; delete $('#qOpts').dataset.done; ask(); });
-  $('#qAgain').addEventListener('click', () => { delete $('#qOpts').dataset.done; start(); });
+  $('#qNext').addEventListener('click', () => { qi++; ask(); });
+  $('#qAgain').addEventListener('click', () => start());
+  $('#qMissed').addEventListener('click', () => start(missed));
+  $('#qLevel').addEventListener('change', e => { level = +e.target.value; start(); });
   start();
 }
 
@@ -1025,14 +1215,14 @@ checkThesis();
 /* more motion: count-up, poster tilt */
 {
   const b = document.querySelector('#count b');
-  if (b && /^\d+$/.test(b.textContent) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (b && /^\d+$/.test(b.textContent) && !calm()) {
     const end = +b.textContent, t0 = performance.now();
     const step = now => { const k = Math.min(1, (now - t0) / 1100); b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
     b.textContent = '0'; requestAnimationFrame(step);
   }
   if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
     document.addEventListener('pointermove', e => {
-      const p = e.target.closest?.('.step .poster'); if (!p) return;
+      const p = e.target.closest?.('.step .poster'); if (!p || calm()) return;
       const r = p.getBoundingClientRect();
       p.style.setProperty('--rx', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
       p.style.setProperty('--ry', ((e.clientY - r.top) / r.height - .5) * -8 + 'deg');
@@ -1045,7 +1235,7 @@ checkThesis();
 {
   const hdr = document.querySelector('header');
   const setH = () => document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 'px');
-  setH(); addEventListener('resize', setH);
+  setH(); addEventListener('resize', setH); document.addEventListener('themis:resize', () => requestAnimationFrame(setH));
 }
 
 /* small touches */
@@ -1063,6 +1253,7 @@ new MutationObserver(watch).observe(document.querySelector('main'), {childList: 
 watch();
 console.log('%cThemis', 'font:900 28px Georgia;color:#16233F', '\nYou opened the console instead of studying. Go do a practice Q2.');
 
+drawProg();
 addEventListener('hashchange', route);
 route();
 }
