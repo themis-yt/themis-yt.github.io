@@ -766,7 +766,7 @@ legend{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px;paddi
 </div>
 <div id="more" popover class="pop sheet" aria-label="More">
   <a href="#rubrics">Rubrics</a><a href="#about">About</a><a href="#contact">Contact</a>
-  <button type="button" popovertarget="settings">Display settings</button>
+  <button type="button" id="moreSet">Display settings</button>
   <a class="ig" href="https://www.instagram.com/themis.yt/" target="_blank" rel="noopener">Instagram</a>
 </div>
 <button class="totop" id="totop" type="button" aria-label="Back to top" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1539,7 +1539,11 @@ $('#totop').addEventListener('click', () => { scrollTo({ top: 0, behavior: calm(
 drawResume();
 drawProg();
 addEventListener('popstate', () => route('pop'));
-document.getElementById('more').addEventListener('click', e => { if (e.target.closest('a')) { try { document.getElementById('more').hidePopover(); } catch (_) {} } });
+document.getElementById('more').addEventListener('click', e => {
+  const more = document.getElementById('more');
+  if (e.target.closest('a')) { try { more.hidePopover(); } catch (_) {} }
+  if (e.target.closest('#moreSet')) { try { more.hidePopover(); document.getElementById('settings').showPopover(); } catch (_) {} }
+});
 addEventListener('hashchange', () => { if (!PATHS || isRoute(location.hash.slice(1))) { if (PATHS) history.replaceState(null, '', urlFor(curName())); route('push'); } });
 route('load');
 }
